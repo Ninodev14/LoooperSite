@@ -9,17 +9,32 @@ export async function getStaticPaths() {
 
   const articles = await getPublishedRessources();
 
-  return articles.map((article, index) => ({
-    params: { id: article.id },
-    props: {
-      article,
-      tagColor: TAG_COLORS[index % 3],
-      tagColorClass: TAG_COLOR_CLASSES[index % 3],
-    },
-  }));
+  return articles.map((article, index) => {
+    const articleTags = article.data.tags ?? [];
+
+    const relatedArticles = articles
+      .filter((a) => a.id !== article.id)
+      .map((a) => ({
+        article: a,
+        shared: (a.data.tags ?? []).filter((t) => articleTags.includes(t)).length,
+        rand: Math.random(),
+      }))
+      .sort((a, b) => b.shared - a.shared || a.rand - b.rand)
+      .slice(0, 3);
+
+    return {
+      params: { id: article.id },
+      props: {
+        article,
+        tagColor: TAG_COLORS[index % 3],
+        tagColorClass: TAG_COLOR_CLASSES[index % 3],
+        relatedArticles,
+      },
+    };
+  });
 }
 
-const { article, tagColor, tagColorClass } = Astro.props;
+const { article, tagColor, tagColorClass, relatedArticles } = Astro.props;
 const { title, description, image, imageLegend, tags, blocks } = article.data;
 
 // Couleurs de flèches pour la FAQ, en boucle
@@ -197,8 +212,51 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
         </div>
       </>
     ))
+  }{
+    relatedArticles.length > 0 && (
+      <>
+        <div class="large-spacing" />
+        <section class="container-width" data-reveal="up">
+          <h2 class="h2 white-border black">Continuer la lecture</h2>
+          <div class="small-medium-spacing" />
+          <ul class="ressources-grid">
+            {relatedArticles.map(({ article: related }) => (
+              <li class="card-info-container-ressource-li is-visible">
+                <article class="card-info-container card-info-container-ressource">
+                  <a href={`/ressources/${related.id}`}>
+                    <img src={related.data.image} alt={related.data.title} />
+                  </a>
+                  <div class="card-info-container-text">
+                    <div class="card-info-container-text-alignement">
+                      <div class="keywords-container">
+                        {related.data.tags?.map((tag) => (
+                          <button class="keywords tag-link" data-tag={tag} type="button">
+                            {tag}
+                          </button>
+                        ))}
+                      </div>
+                      <h3 class="h3 black">{related.data.title}</h3>
+                      <p class="p black white-border">{related.data.description}</p>
+                    </div>
+                    <div class="card-info-container-text-center-btn">
+                      <a href={`/ressources/${related.id}`}>
+                        <button
+                          class="text-typo btn-project btn-modal btn-white-background"
+                          aria-label={`Lire l'article : ${related.data.title}`}>
+                          <span>En savoir plus</span>
+                        </button>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+          <div class="small-medium-spacing" />
+        </section>
+      </>
+    )
   }
-
   <script src="/js/faq.js" defer></script>
   <script src="/js/tagLinker.js" defer></script>
 </BaseLayout>
