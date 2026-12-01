@@ -1,4 +1,4 @@
-const HEURE_PARIS = 10; 
+const HEURE_PARIS = 10;
 
 function heureParis() {
   const parts = new Intl.DateTimeFormat('en-GB', {
@@ -30,5 +30,5 @@ export default async () => {
 };
 
 export const config = {
-  schedule: '0 11,12 * * *',
+  schedule: '0 8,9 * * *',
 };
