@@ -493,3 +493,27 @@
 .pagination-number:active:not(.active) {
   transform: scale(0.92);
 }
+
+  .block-two-images .two-images-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .block-two-images .two-images-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 768px) {
+    .block-two-images .two-images-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .block-text-button-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+  }
