@@ -10,14 +10,7 @@ function heureParis() {
   return Number(parts.find((p) => p.type === 'hour').value);
 }
 
-export default async () => {
-  const heure = heureParis();
-
-  if (heure !== HEURE_PARIS) {
-    console.log(`Il est ${heure}h à Paris, rien à faire.`);
-    return;
-  }
-
+async function lancerRebuild() {
   const url = process.env.BUILD_HOOK_URL;
 
   if (!url) {
@@ -27,6 +20,30 @@ export default async () => {
 
   const res = await fetch(url, { method: 'POST' });
   console.log('Rebuild déclenché, statut :', res.status);
+}
+
+export default async (req) => {
+  let body = {};
+  try {
+    body = await req.json();
+  } catch {}
+
+  const estCron = Boolean(body.next_run);
+  console.log(estCron ? 'Lancement par le cron' : 'Lancement manuel');
+
+  if (!estCron) {
+    await lancerRebuild();
+    return;
+  }
+
+  const heure = heureParis();
+
+  if (heure !== HEURE_PARIS) {
+    console.log(`Il est ${heure}h à Paris, rien à faire.`);
+    return;
+  }
+
+  await lancerRebuild();
 };
 
 export const config = {
