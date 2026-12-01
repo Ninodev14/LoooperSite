@@ -52,14 +52,14 @@ collections:
             name: "text_single"
             widget: "object"
             fields:
-              - { label: "Titre du bloc", name: "heading", widget: "string" }
+              - { label: "Titre du bloc", name: "heading", widget: "string", required: false }
               - { label: "Texte", name: "text", widget: "markdown" }
 
           - label: "Bloc 2 — Titre + image + texte"
             name: "image_text"
             widget: "object"
             fields:
-              - { label: "Titre du bloc", name: "heading", widget: "string" }
+              - { label: "Titre du bloc", name: "heading", widget: "string", required: false }
               - { label: "Image", name: "image", widget: "image" }
               - { label: "Légende de l'image", name: "imageLegend", widget: "string", required: false }
               - { label: "Texte", name: "text", widget: "markdown" }
@@ -73,7 +73,7 @@ collections:
             name: "text_two_columns"
             widget: "object"
             fields:
-              - { label: "Titre du bloc", name: "heading", widget: "string" }
+              - { label: "Titre du bloc", name: "heading", widget: "string", required: false }
               - { label: "Colonne 1", name: "column1", widget: "markdown" }
               - { label: "Colonne 2", name: "column2", widget: "markdown" }
 
@@ -81,7 +81,7 @@ collections:
             name: "full_image_text"
             widget: "object"
             fields:
-              - { label: "Titre du bloc", name: "heading", widget: "string" }
+              - { label: "Titre du bloc", name: "heading", widget: "string", required: false }
               - { label: "Image", name: "image", widget: "image" }
               - { label: "Légende de l'image", name: "imageLegend", widget: "string", required: false }
               - { label: "Texte", name: "text", widget: "markdown" }
@@ -90,7 +90,7 @@ collections:
             name: "text_three_columns"
             widget: "object"
             fields:
-              - { label: "Titre du bloc", name: "heading", widget: "string" }
+              - { label: "Titre du bloc", name: "heading", widget: "string", required: false }
               - { label: "Colonne 1", name: "column1", widget: "markdown" }
               - { label: "Colonne 2", name: "column2", widget: "markdown" }
               - { label: "Colonne 3", name: "column3", widget: "markdown" }
@@ -99,7 +99,7 @@ collections:
             name: "faq"
             widget: "object"
             fields:
-              - { label: "Titre de la FAQ", name: "heading", widget: "string", default: "Des questions ?" }
+              - { label: "Titre de la FAQ", name: "heading", widget: "string", required: false }
               - label: "Questions"
                 name: "items"
                 widget: "list"
@@ -108,3 +108,21 @@ collections:
                 fields:
                   - { label: "Question", name: "question", widget: "string" }
                   - { label: "Réponse", name: "answer", widget: "markdown" }
+
+          - label: "Bloc 7 — Titre + 2 images côte à côte"
+            name: "two_images"
+            widget: "object"
+            fields:
+              - { label: "Titre du bloc", name: "heading", widget: "string", required: false }
+              - { label: "Image 1", name: "image1", widget: "image" }
+              - { label: "Légende de l'image 1", name: "image1Legend", widget: "string", required: false }
+              - { label: "Image 2", name: "image2", widget: "image" }
+              - { label: "Légende de l'image 2", name: "image2Legend", widget: "string", required: false }
+
+          - label: "Bloc 8 — Titre + texte + bouton contact"
+            name: "text_button"
+            widget: "object"
+            fields:
+              - { label: "Titre du bloc", name: "heading", widget: "string", required: false }
+              - { label: "Texte", name: "text", widget: "markdown" }
+              - { label: "Texte du bouton", name: "buttonLabel", widget: "string", required: false, hint: "Par défaut : J'ai un projet !" }

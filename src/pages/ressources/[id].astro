@@ -37,10 +37,8 @@ export async function getStaticPaths() {
 const { article, tagColor, tagColorClass, relatedArticles } = Astro.props;
 const { title, description, image, imageLegend, tags, blocks } = article.data;
 
-// Couleurs de flèches pour la FAQ, en boucle
 const FAQ_ARROW_COLORS = ['orange', 'purple', 'blue'];
 
-// On sépare les blocs de contenu classiques des blocs FAQ
 const contentBlocks = blocks?.filter((block) => block.type !== 'faq') ?? [];
 const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
 ---
@@ -103,7 +101,7 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
             case 'text_single':
               return (
                 <section class="block block-text-single">
-                  <h2 class="h2 white-border black">{block.heading}</h2>
+                  {block.heading && <h2 class="h2 white-border black">{block.heading}</h2>}
                   <div set:html={marked.parse(block.text)} />
                   <div class="small-medium-spacing" />
                 </section>
@@ -112,10 +110,10 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
             case 'image_text':
               return (
                 <section class={`block block-image-text position-${block.imagePosition}`}>
-                  <h2 class="h2 white-border black">{block.heading}</h2>
+                  {block.heading && <h2 class="h2 white-border black">{block.heading}</h2>}
                   <div class="block-image-text-inner">
                     <figure class="block-image-text-image">
-                      <img src={block.image} alt={block.imageLegend || block.heading} />
+                      <img src={block.image} alt={block.imageLegend || block.heading || ''} />
                       {block.imageLegend && (
                         <figcaption class="image-legend text-typo i">
                           {block.imageLegend}
@@ -131,7 +129,7 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
             case 'text_two_columns':
               return (
                 <section class="block block-two-columns">
-                  <h2 class="h2 white-border black">{block.heading}</h2>
+                  {block.heading && <h2 class="h2 white-border black">{block.heading}</h2>}
                   <div class="columns-grid columns-2">
                     <div set:html={marked.parse(block.column1)} />
                     <div set:html={marked.parse(block.column2)} />
@@ -143,9 +141,9 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
             case 'full_image_text':
               return (
                 <section class="block block-full-image">
-                  <h2 class="h2 white-border black">{block.heading}</h2>
+                  {block.heading && <h2 class="h2 white-border black">{block.heading}</h2>}
                   <figure>
-                    <img src={block.image} alt={block.imageLegend || block.heading} />
+                    <img src={block.image} alt={block.imageLegend || block.heading || ''} />
                     {block.imageLegend && (
                       <figcaption class="image-legend text-typo i">{block.imageLegend}</figcaption>
                     )}
@@ -158,11 +156,54 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
             case 'text_three_columns':
               return (
                 <section class="block block-three-columns">
-                  <h2 class="h2 white-border black">{block.heading}</h2>
+                  {block.heading && <h2 class="h2 white-border black">{block.heading}</h2>}
                   <div class="columns-grid columns-3">
                     <div set:html={marked.parse(block.column1)} />
                     <div set:html={marked.parse(block.column2)} />
                     <div set:html={marked.parse(block.column3)} />
+                  </div>
+                  <div class="small-medium-spacing" />
+                </section>
+              );
+
+            case 'two_images':
+              return (
+                <section class="block block-two-images">
+                  {block.heading && <h2 class="h2 white-border black">{block.heading}</h2>}
+                  <div class="two-images-grid">
+                    <figure>
+                      <img src={block.image1} alt={block.image1Legend || block.heading || ''} />
+                      {block.image1Legend && (
+                        <figcaption class="image-legend text-typo i">
+                          {block.image1Legend}
+                        </figcaption>
+                      )}
+                    </figure>
+                    <figure>
+                      <img src={block.image2} alt={block.image2Legend || block.heading || ''} />
+                      {block.image2Legend && (
+                        <figcaption class="image-legend text-typo i">
+                          {block.image2Legend}
+                        </figcaption>
+                      )}
+                    </figure>
+                  </div>
+                  <div class="small-medium-spacing" />
+                </section>
+              );
+
+            case 'text_button':
+              return (
+                <section class="block block-text-button">
+                  {block.heading && <h2 class="h2 white-border black">{block.heading}</h2>}
+                  <div set:html={marked.parse(block.text)} />
+                  <div class="block-text-button-wrapper">
+                    <a href="#contactForm" class="text-typo btn-project">
+                      <span>{block.buttonLabel || "J'ai un projet !"}</span>
+                      <div class="arrow-container">
+                        <img src="/svg/arrowW.svg" alt="" />
+                      </div>
+                    </a>
                   </div>
                   <div class="small-medium-spacing" />
                 </section>
@@ -184,8 +225,12 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
         <div class="zoom-container-center faq-article-container">
           <div class="zoom-container background-interogation background-interogation-purple">
             <section class="container-width">
-              <h2 class="h2 black">{block.heading}</h2>
-              <div class="small-medium-spacing" />
+              {block.heading && (
+                <>
+                  <h2 class="h2 black">{block.heading}</h2>
+                  <div class="small-medium-spacing" />
+                </>
+              )}
               <div class="wrapper-faq-container-info">
                 {block.items?.map((item, index) => {
                   const arrowColor = FAQ_ARROW_COLORS[index % FAQ_ARROW_COLORS.length];
