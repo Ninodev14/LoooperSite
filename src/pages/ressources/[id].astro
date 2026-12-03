@@ -39,13 +39,28 @@ const { title, description, image, imageLegend, tags, blocks } = article.data;
 
 const shareMessage = `Je viens de lire ${title} chez Loooper, ça peut t'intéresser :`;
 
+const SITE = 'https://loooper.fr';
+
+const canonicalUrl = `${SITE}/ressources/${article.id}`;
+
+const ogImage = image
+  ? image.startsWith('http')
+    ? image
+    : `${SITE}${image.startsWith('/') ? '' : '/'}${image}`
+  : `${SITE}/img/ico/RESSOURCES.png`;
+
 const FAQ_ARROW_COLORS = ['orange', 'purple', 'blue'];
 
 const contentBlocks = blocks?.filter((block) => block.type !== 'faq') ?? [];
 const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={ogImage}
+  ogUrl={canonicalUrl}
+  currentPage="ressource">
   <div class="medium-spacing"></div>
 
   <div class="container-width ariane-net h3" data-reveal="down">
@@ -53,8 +68,9 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
     <p class="h3">></p>
     <a href="/ressources/">Nos Ressources</a>
     <p class="h3">></p>
-    <a href={''} class={`end-chield highlight-no-annim ${tagColorClass} black-border-small`}
-      >{title}</a
+    <a
+      href={canonicalUrl}
+      class={`end-chield highlight-no-annim ${tagColorClass} black-border-small`}>{title}</a
     >
   </div>
   <div class="small-medium-spacing"></div>
@@ -222,6 +238,7 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
           data-share
           data-title={title}
           data-message={shareMessage}
+          data-url={canonicalUrl}
           style={`--share-color: ${tagColor};`}>
           <button
             type="button"
@@ -378,10 +395,13 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
     const title = root.dataset.title ?? document.title;
     const message = root.dataset.message ?? title;
 
-    const pageUrl = new URL(window.location.href);
-    pageUrl.hash = '';
-    pageUrl.search = '';
-    const url = pageUrl.toString();
+    let url = root.dataset.url ?? '';
+    if (!url) {
+      const pageUrl = new URL(window.location.href);
+      pageUrl.hash = '';
+      pageUrl.search = '';
+      url = pageUrl.toString();
+    }
     const fullText = `${message} ${url}`;
 
     const u = encodeURIComponent(url);

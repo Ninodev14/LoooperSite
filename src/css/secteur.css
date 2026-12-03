@@ -237,3 +237,20 @@
       transform: none;
     }
   }
+
+  .secteur-btn-wrap, .secteur-btn-wrap-format {
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (max-width: 1200px) {
+  .secteur-btn-wrap {
+    justify-content: center; 
+  }
+}
+
+@media (max-width: 850px) {
+  .secteur-btn-wrap-format {
+    justify-content: center; 
+  }
+}

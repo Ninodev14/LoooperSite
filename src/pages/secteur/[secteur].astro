@@ -118,6 +118,7 @@ const schemaJson = [
 <BaseLayout
   title={s.title}
   description={s.description}
+  ogImage="https://loooper.fr/img/ico/SECTEURS.png"
   ogUrl={url}
   currentPage={s.slug}
   schemaJson={schemaJson}>
@@ -252,9 +253,11 @@ const schemaJson = [
         }
       </div>
       <div class="small-medium-spacing"></div>
-      <a href="/formats/" class="text-typo btn-project btn-white-background">
-        <span>Découvrir nos autres formats</span>
-      </a>
+      <div class="secteur-btn-wrap-format">
+        <a href="/formats/" class="text-typo btn-project btn-white-background">
+          <span>Découvrir nos autres formats</span>
+        </a>
+      </div>
     </section>
   </div>
 
@@ -295,9 +298,11 @@ const schemaJson = [
             })}
           </div>
           <div class="small-medium-spacing" />
-          <a href="/projets/" class="text-typo btn-project btn-white-background">
-            <span>Voir tous nos projets</span>
-          </a>
+          <div class="secteur-btn-wrap">
+            <a href="/projets/" class="text-typo btn-project btn-white-background">
+              <span>Voir tous nos projets</span>
+            </a>
+          </div>
         </section>
       </>
     )
@@ -350,24 +355,15 @@ const schemaJson = [
           );
         })
       }
-      <a
-        href="/besoins/"
-        class={`secteur-card secteur-card-${COULEURS[autres.length % COULEURS.length]}`}>
-        <h3
-          class={`h3 highlight-no-annim white-border-small black ${COULEURS[autres.length % COULEURS.length]}`}>
-          Explorer tous les besoins
-        </h3>
-        <p class="black secteur-card-texte">
-          Apprendre, sensibiliser, former, engager… trouvez le format qui répond à votre projet.
-        </p>
-        <span class="secteur-card-cta text-typo black">
-          <span>Explorer</span>
-          <span class="arrow-container black-arrow">
-            <img src="/svg/arrowB.svg" alt="" />
-          </span>
-        </span>
-      </a>
     </nav>
+
+    <div class="small-medium-spacing"></div>
+
+    <div class="secteur-btn-wrap">
+      <a href="/votre-secteur/" class="text-typo btn-project btn-white-background">
+        <span>Explorer tous les secteurs</span>
+      </a>
+    </div>
   </section>
 
   <div class="large-spacing"></div>
