@@ -37,6 +37,8 @@ export async function getStaticPaths() {
 const { article, tagColor, tagColorClass, relatedArticles } = Astro.props;
 const { title, description, image, imageLegend, tags, blocks } = article.data;
 
+const shareMessage = `Je viens de lire ${title} chez Loooper, ça peut t'intéresser :`;
+
 const FAQ_ARROW_COLORS = ['orange', 'purple', 'blue'];
 
 const contentBlocks = blocks?.filter((block) => block.type !== 'faq') ?? [];
@@ -214,6 +216,66 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
           }
         })
       }
+      <div class="share-article-end">
+        <div
+          class="share"
+          data-share
+          data-title={title}
+          data-message={shareMessage}
+          style={`--share-color: ${tagColor};`}>
+          <button
+            type="button"
+            class="share-toggle text-typo"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="share-menu">
+            <span>Partager</span>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line>
+              <line x1="15.4" y1="6.5" x2="8.6" y2="10.5"></line>
+            </svg>
+          </button>
+
+          <ul class="share-menu" id="share-menu" hidden>
+            <li>
+              <a class="text-typo" data-network="linkedin" target="_blank" rel="noopener noreferrer"
+                >LinkedIn</a
+              >
+            </li>
+            <li>
+              <a class="text-typo" data-network="facebook" target="_blank" rel="noopener noreferrer"
+                >Facebook</a
+              >
+            </li>
+            <li>
+              <a class="text-typo" data-network="x" target="_blank" rel="noopener noreferrer"
+                >X (Twitter)</a
+              >
+            </li>
+            <li>
+              <a class="text-typo" data-network="whatsapp" target="_blank" rel="noopener noreferrer"
+                >WhatsApp</a
+              >
+            </li>
+            <li><a class="text-typo" data-network="email">E-mail</a></li>
+            <li><button class="text-typo" type="button" data-copy>Copier le lien</button></li>
+          </ul>
+
+          <span class="share-toast text-typo" role="status" aria-live="polite"></span>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -305,3 +367,92 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
   <script src="/js/faq.js" defer></script>
   <script src="/js/tagLinker.js" defer></script>
 </BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-share]');
+
+  if (root) {
+    const toggle = root.querySelector<HTMLButtonElement>('.share-toggle')!;
+    const menu = root.querySelector<HTMLElement>('.share-menu')!;
+    const toast = root.querySelector<HTMLElement>('.share-toast')!;
+    const title = root.dataset.title ?? document.title;
+    const message = root.dataset.message ?? title;
+
+    const pageUrl = new URL(window.location.href);
+    pageUrl.hash = '';
+    pageUrl.search = '';
+    const url = pageUrl.toString();
+    const fullText = `${message} ${url}`;
+
+    const u = encodeURIComponent(url);
+    const m = encodeURIComponent(message);
+    const mu = encodeURIComponent(fullText);
+
+    const links: Record<string, string> = {
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+      x: `https://twitter.com/intent/tweet?text=${m}&url=${u}`,
+      whatsapp: `https://api.whatsapp.com/send?text=${mu}`,
+      email: `mailto:?subject=${encodeURIComponent(title)}&body=${mu}`,
+    };
+    root.querySelectorAll<HTMLAnchorElement>('[data-network]').forEach((a) => {
+      a.href = links[a.dataset.network!];
+    });
+
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    const showToast = (msg: string) => {
+      toast.textContent = msg;
+      toast.classList.add('is-visible');
+      setTimeout(() => toast.classList.remove('is-visible'), 3000);
+    };
+
+    const copyText = async (text: string) => {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const input = document.createElement('input');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        input.remove();
+      }
+    };
+    root
+      .querySelectorAll<HTMLAnchorElement>('[data-network="facebook"], [data-network="linkedin"]')
+      .forEach((a) => {
+        a.addEventListener('click', () => {
+          copyText(fullText);
+          showToast('Message copié, collez-le dans votre post !');
+          setOpen(false);
+        });
+      });
+
+    toggle.addEventListener('click', async () => {
+      if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+        try {
+          await navigator.share({ title, text: message, url });
+        } catch {}
+        return;
+      }
+      setOpen(menu.hidden);
+    });
+
+    root.querySelector('[data-copy]')!.addEventListener('click', async () => {
+      await copyText(url);
+      showToast('Lien copié !');
+      setOpen(false);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!root.contains(e.target as Node)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+  }
+</script>
