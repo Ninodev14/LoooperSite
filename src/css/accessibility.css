@@ -901,3 +901,46 @@ body.focus-bar-active #focus-bottom {
 .no-animation svg {
   pointer-events: none !important;
 }
+
+
+.no-animation .cem-step,
+.no-animation .cem-step *,
+.no-animation .cem-step *::before,
+.no-animation .cem-step *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.no-animation .cem-step:hover .cem-num,
+.no-animation .cem-step:hover .cem-card,
+.no-animation .cem-step:hover .cem-card h3 {
+  transform: none;
+}
+
+.no-animation .cem-step-orange .cem-card p::after {
+  display: none;
+}
+
+.no-animation .cem-step:hover .cem-card::after {
+  opacity: 1;
+}
+
+.no-animation .cem-step-orange:hover .cem-card::after {
+  top: 84%;
+  left: 86%;
+  transform: rotate(-8deg);
+}
+
+.no-animation .cem-step-purple:hover .cem-card::after {
+  top: 4%;
+  left: 97%;
+  transform: translate(-50%, -50%) rotate(-6deg);
+}
+
+.no-animation .cem-step-blue:hover .cem-card::after {
+  transform: rotate(-6deg);
+}
+
+.no-animation .cem-step-purple:hover .cem-card {
+  background-size: 100% 33.4%, 100% 33.4%, 100% 33.4%, auto;
+}
