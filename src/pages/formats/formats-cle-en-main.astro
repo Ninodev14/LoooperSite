@@ -1,0 +1,258 @@
+---
+/**
+ * pages/formats-cle-en-main.astro — Nos formats clé en main
+ * Uniquement les formats testables (quiz, histoire interactive, escape game, géocaching).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Quiz from '../../components/Modal/Quiz.astro';
+import HistoireInteractive from '../../components/Modal/HistoireInteractive.astro';
+import EscapeGame from '../../components/Modal/EscapeGame.astro';
+import GeoCaching from '../../components/Modal/Geocaching.astro';
+---
+
+<BaseLayout
+  title="Formats clé en main"
+  description="Découvrez les formats clé en main de Loooper! : quiz, histoire interactive, escape game et géocaching, déjà conçus et testables, prêts à être habillés à vos couleurs."
+  ogImage="https://loooper.fr/img/ico/FORMATS.png"
+  ogUrl="https://loooper.fr/formats/formats-cle-en-main"
+  currentPage="formats">
+  <section class="mainPageTitle mainPageTitleOrange" data-reveal="down">
+    <h1 class="h1 container-width white-border black">
+      Des formats <span class="highlight-no-annim orange">clé en main</span>, prêts à jouer !
+    </h1>
+  </section>
+
+  <div class="container-width ariane-net h3" data-reveal="down" data-reveal-delay="100">
+    <a href="/">Accueil </a>
+    <p class="h3">></p>
+    <a href="/formats/">Nos formats </a>
+    <p class="h3">></p>
+    <a
+      href="/formats/formats-cle-en-main/"
+      class="end-chield highlight-no-annim purple black-border-small">Clé en main</a
+    >
+  </div>
+
+  <div class="container-width">
+    <div class="large-spacing"></div>
+
+    <section data-reveal="up" data-reveal-delay="150">
+      <h2 class="h2 black white-border">
+        Testez-les, choisissez-en un, <span class="highlight orange">on l’habille pour vous</span>
+      </h2>
+      <div class="small-medium-spacing"></div>
+      <div class="cle-en-main-intro">
+        <p>
+          Ces formats sont <b class="highlight purple">déjà conçus et testés</b>. Essayez-les en
+          ligne, puis on les adapte à <b>vos couleurs</b> avec <b>vos contenus</b>.
+        </p>
+        <p>
+          Vous le recevez <b>prêt à être utilisé</b>, sans prise de tête.
+        </p>
+      </div>
+    </section>
+
+    <div class="small-medium-spacing"></div>
+
+    <div data-reveal="up" data-reveal-delay="150">
+      <div class="card-info-wrap">
+        <article class="card-info-container card-info-container-purple">
+          <div class="card-info-container-text">
+            <div class="card-info-container-text-alignement">
+              <h3 class="h3 black white-border highlight-no-annim purple">Quiz</h3>
+              <ul>
+                <li class="text-typo black">Un jeu collectif qui crée du lien</li>
+                <li class="text-typo black">Se défier et apprendre autrement</li>
+              </ul>
+            </div>
+            <div class="card-info-container-text-center-btn">
+              <button
+                data-modal="modal-quiz"
+                aria-haspopup="dialog"
+                class="text-typo btn-project btn-modal btn-white-background"
+                aria-label="En savoir plus sur le quiz">
+                <span>En savoir plus</span>
+              </button>
+              <a
+                class="text-typo btn-project btn-modal btn-white-background btn-play"
+                target="_blank"
+                href="https://templatequizz.netlify.app/"
+                aria-label="Tester le quiz">
+                <span>
+                  <svg
+                    class="icon-play"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="1.4rem"
+                    height="1.4rem"
+                    aria-hidden="true"
+                    focusable="false">
+                    <path
+                      d="M8 7.2L8 16.8Q8 19 9.85 17.82L17.15 13.18Q19 12 17.15 10.82L9.85 6.18Q8 5 8 7.2Z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                      stroke-linecap="round"></path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-info-container card-info-container-blue">
+          <div class="card-info-container-text">
+            <div class="card-info-container-text-alignement">
+              <h3 class="h3 black white-border highlight-no-annim blue">Histoire interactive</h3>
+              <ul>
+                <li class="text-typo black">Une histoire immersive</li>
+                <li class="text-typo black">Chaque choix transforme le récit</li>
+              </ul>
+            </div>
+            <div class="card-info-container-text-center-btn">
+              <button
+                data-modal="modal-histoire-interactive"
+                aria-haspopup="dialog"
+                class="text-typo btn-project btn-modal btn-white-background"
+                aria-label="En savoir plus sur les Histoire interactive">
+                <span>En savoir plus</span>
+              </button>
+              <a
+                class="text-typo btn-project btn-modal btn-white-background btn-play"
+                target="_blank"
+                href="https://templatehistoire.netlify.app/"
+                aria-label="Tester l'histoire interactive">
+                <span>
+                  <svg
+                    class="icon-play"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="1.4rem"
+                    height="1.4rem"
+                    aria-hidden="true"
+                    focusable="false">
+                    <path
+                      d="M8 7.2L8 16.8Q8 19 9.85 17.82L17.15 13.18Q19 12 17.15 10.82L9.85 6.18Q8 5 8 7.2Z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                      stroke-linecap="round"></path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-info-container card-info-container-purple">
+          <div class="card-info-container-text">
+            <div class="card-info-container-text-alignement">
+              <h3 class="h3 black white-border highlight-no-annim purple">Escape game</h3>
+              <ul>
+                <li class="text-typo black">S’entraider pour réussir</li>
+                <li class="text-typo black">S’immerger dans un univers captivant</li>
+              </ul>
+            </div>
+            <div class="card-info-container-text-center-btn">
+              <button
+                data-modal="modal-escape-game"
+                aria-haspopup="dialog"
+                class="text-typo btn-project btn-modal btn-white-background"
+                aria-label="En savoir plus sur les Escape game">
+                <span>En savoir plus</span>
+              </button>
+              <a
+                class="text-typo btn-project btn-modal btn-white-background btn-play"
+                target="_blank"
+                href="https://templateescapegame.netlify.app/"
+                aria-label="Tester l'escape game">
+                <span>
+                  <svg
+                    class="icon-play"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="1.4rem"
+                    height="1.4rem"
+                    aria-hidden="true"
+                    focusable="false">
+                    <path
+                      d="M8 7.2L8 16.8Q8 19 9.85 17.82L17.15 13.18Q19 12 17.15 10.82L9.85 6.18Q8 5 8 7.2Z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                      stroke-linecap="round"></path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-info-container card-info-container-orange">
+          <div class="card-info-container-text">
+            <div class="card-info-container-text-alignement">
+              <h3 class="h3 black white-border highlight-no-annim orange">Géocaching</h3>
+              <ul>
+                <li class="text-typo black">Apprendre en explorant un espace</li>
+                <li class="text-typo black">Chasse au trésor interactive</li>
+              </ul>
+            </div>
+            <div class="card-info-container-text-center-btn">
+              <button
+                data-modal="modal-geocaching"
+                aria-haspopup="dialog"
+                class="text-typo btn-project btn-modal btn-white-background"
+                aria-label="En savoir plus sur le Géocaching">
+                <span>En savoir plus</span>
+              </button>
+              <a
+                class="text-typo btn-project btn-modal btn-white-background btn-play"
+                target="_blank"
+                href="https://templategeocaching.netlify.app/"
+                aria-label="Tester le géocaching">
+                <span>
+                  <svg
+                    class="icon-play"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="1.4rem"
+                    height="1.4rem"
+                    aria-hidden="true"
+                    focusable="false">
+                    <path
+                      d="M8 7.2L8 16.8Q8 19 9.85 17.82L17.15 13.18Q19 12 17.15 10.82L9.85 6.18Q8 5 8 7.2Z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                      stroke-linecap="round"></path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="small-medium-spacing"></div>
+
+      <div class="cle-en-main-cta">
+        <a href="#contactForm" class="text-typo btn-project btn-white-background">
+          <span>Demander un format clé en main</span>
+        </a>
+        <a href="/formats/" class="text-typo btn-project btn-white-background">
+          <span>Voir tous nos formats</span>
+        </a>
+      </div>
+    </div>
+    <div class="large-spacing"></div>
+  </div>
+
+  <Quiz />
+  <HistoireInteractive />
+  <EscapeGame />
+  <GeoCaching />
+  <script src="/js/modal.js" defer></script>
+</BaseLayout>
