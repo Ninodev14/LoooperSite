@@ -926,8 +926,8 @@ body.focus-bar-active #focus-bottom {
 }
 
 .no-animation .cem-step-orange:hover .cem-card::after {
-  top: 84%;
-  left: 86%;
+  top: -1.4rem;
+  left: calc(100% - 2.8rem);
   transform: rotate(-8deg);
 }
 

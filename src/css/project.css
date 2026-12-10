@@ -1,0 +1,9 @@
+.modal-impact-number .paterneTitle {
+  --outline: #000;
+  filter:
+    drop-shadow(3px 0 0 var(--outline))
+    drop-shadow(-3px 0 0 var(--outline))
+    drop-shadow(0 3px 0 var(--outline))
+    drop-shadow(0 -3px 0 var(--outline))
+    drop-shadow(6px 6px 0 var(--outline));
+}
