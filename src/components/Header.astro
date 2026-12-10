@@ -14,7 +14,7 @@ const besoinsPaths = [
 ];
 
 const isHome = currentPath === '/';
-const isFormats = currentPath === '/formats/';
+const isFormats = currentPath === '/formats/' || currentPath.startsWith('/formats/');
 const isBesoins = besoinsPaths.includes(currentPath);
 const isVotreSecteur = currentPath === '/votre-secteur/' || currentPath.startsWith('/secteur/');
 const isEquipe = currentPath === '/equipe/';

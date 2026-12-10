@@ -8,6 +8,11 @@ import Quiz from '../../components/Modal/Quiz.astro';
 import HistoireInteractive from '../../components/Modal/HistoireInteractive.astro';
 import EscapeGame from '../../components/Modal/EscapeGame.astro';
 import GeoCaching from '../../components/Modal/Geocaching.astro';
+
+import icoBrain from '/svg/ico/ico-brain.svg?raw';
+import icoSpiral from '/svg/ico/ico-spiral.svg?raw';
+import icoKey from '/svg/ico/ico-key.svg?raw';
+import icoCompass from '/svg/ico/ico-compass.svg?raw';
 ---
 
 <BaseLayout
@@ -18,7 +23,23 @@ import GeoCaching from '../../components/Modal/Geocaching.astro';
   currentPage="formats">
   <section class="mainPageTitle mainPageTitleOrange" data-reveal="down">
     <h1 class="h1 container-width white-border black">
-      Des formats <span class="highlight-no-annim orange">clé en main</span>, prêts à jouer !
+      Des formats
+      <span> </span>
+      <div class="paterneTitleContainer">
+        <span class="paterneTitle paterneTitlePurple">clé </span><span class="paterneTitleContour"
+          >clé
+        </span>
+      </div>
+      <div class="paterneTitleContainer">
+        <span class="paterneTitle paterneTitlePurple">en </span><span class="paterneTitleContour"
+          >en
+        </span>
+      </div>
+      <div class="paterneTitleContainer">
+        <span class="paterneTitle paterneTitlePurple">main</span><span class="paterneTitleContour"
+          >main</span
+        >
+      </div>, prêts à jouer !
     </h1>
   </section>
 
@@ -56,7 +77,10 @@ import GeoCaching from '../../components/Modal/Geocaching.astro';
 
     <div data-reveal="up" data-reveal-delay="150">
       <div class="card-info-wrap">
-        <article class="card-info-container card-info-container-purple">
+        <article class="card-info-container card-info-animated card-info-container-purple">
+          <div class="card-info-visual card-info-visual-purple" aria-hidden="true">
+            <Fragment set:html={icoBrain} />
+          </div>
           <div class="card-info-container-text">
             <div class="card-info-container-text-alignement">
               <h3 class="h3 black white-border highlight-no-annim purple">Quiz</h3>
@@ -101,7 +125,10 @@ import GeoCaching from '../../components/Modal/Geocaching.astro';
           </div>
         </article>
 
-        <article class="card-info-container card-info-container-blue">
+        <article class="card-info-container card-info-animated card-info-container-blue">
+          <div class="card-info-visual card-info-visual-blue" aria-hidden="true">
+            <Fragment set:html={icoSpiral} />
+          </div>
           <div class="card-info-container-text">
             <div class="card-info-container-text-alignement">
               <h3 class="h3 black white-border highlight-no-annim blue">Histoire interactive</h3>
@@ -146,7 +173,10 @@ import GeoCaching from '../../components/Modal/Geocaching.astro';
           </div>
         </article>
 
-        <article class="card-info-container card-info-container-purple">
+        <article class="card-info-container card-info-animated card-info-container-purple">
+          <div class="card-info-visual card-info-visual-purple" aria-hidden="true">
+            <Fragment set:html={icoKey} />
+          </div>
           <div class="card-info-container-text">
             <div class="card-info-container-text-alignement">
               <h3 class="h3 black white-border highlight-no-annim purple">Escape game</h3>
@@ -191,7 +221,10 @@ import GeoCaching from '../../components/Modal/Geocaching.astro';
           </div>
         </article>
 
-        <article class="card-info-container card-info-container-orange">
+        <article class="card-info-container card-info-animated card-info-container-orange">
+          <div class="card-info-visual card-info-visual-orange" aria-hidden="true">
+            <Fragment set:html={icoCompass} />
+          </div>
           <div class="card-info-container-text">
             <div class="card-info-container-text-alignement">
               <h3 class="h3 black white-border highlight-no-annim orange">Géocaching</h3>

@@ -656,3 +656,102 @@
   gap: 3rem;
   flex-wrap: wrap;
 }
+
+
+.card-info-animated {
+  transition:
+    transform 0.45s cubic-bezier(0.25, 1.6, 0.5, 1),
+    box-shadow 0.3s ease;
+}
+
+.card-info-animated:hover {
+  transform: translate(-6px, -6px) rotate(-0.6deg);
+}
+
+.card-info-animated.card-info-container-purple:hover {
+  box-shadow: 18px 18px 0 0 #bb6ef6;
+}
+
+.card-info-animated.card-info-container-orange:hover {
+  box-shadow: 18px 18px 0 0 #f6b254;
+}
+
+.card-info-animated.card-info-container-blue:hover {
+  box-shadow: 18px 18px 0 0 #3c61f5;
+}
+
+.card-info-visual {
+  --accent: #bb6ef6;
+  --tint: #ead2fc;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  border-bottom: 5px solid #000;
+  background-color: var(--tint);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1.5px, transparent 1.6px);
+  background-size: 18px 18px;
+  overflow: hidden;
+}
+
+.card-info-visual-orange {
+  --accent: #f6b254;
+  --tint: #fde3bc;
+}
+
+.card-info-visual-blue {
+  --accent: #3c61f5;
+  --tint: #cfd9fd;
+}
+
+.card-info-visual::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 400px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s cubic-bezier(0.25, 1.2, 0.5, 1);
+  pointer-events: none;
+}
+
+.card-info-animated:hover .card-info-visual::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.card-info-visual .ico {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: 124px;
+  max-width: none;
+  transition: transform 0.45s cubic-bezier(0.25, 1.6, 0.5, 1);
+}
+
+.card-info-visual .ico g {
+  transition: stroke 0.3s ease;
+}
+
+.card-info-animated:hover .card-info-visual .ico g {
+  stroke: #fff;
+}
+
+.card-info-animated:hover .card-info-visual .ico {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-info-animated,
+  .card-info-visual::before,
+  .card-info-visual .ico {
+    transition: none;
+  }
+
+  .card-info-animated:hover {
+    transform: none;
+  }
+}
