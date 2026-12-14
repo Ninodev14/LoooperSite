@@ -112,78 +112,86 @@ export type ProjetId =
 export interface Projet {
   titre: string;
   type: string;
-  description: string;
+  points: string[];
   img: string;
   alt: string;
   modal: string;
 }
 
 export const PROJETS: Record<ProjetId, Projet> = {
+  'save-seamulator': {
+    titre: 'Save Seamulator',
+    type: 'Jeu vidéo | Association',
+    points: [
+      "<b>Le jeu vidéo</b> pour partager la magie de <b>l'océan</b>",
+      'Tester pour <b>comprendre</b> l’impact de l’homme sur <b>la biodiversité marine</b>',
+    ],
+    img: '/img/card/saveSeamulator.jpg',
+    alt: 'Image du jeu vidéo Save Seamulator',
+    modal: 'modal-save-seamulator',
+  },
   zizanie: {
     titre: 'La Zizanie',
     type: 'Expérience interactive | MUSBA',
-    description: "Former une équipe avec d'autres visiteurs et découvrir des tableaux à travers des questions",
+    points: [
+      '<b>L’expérience interactive</b> où s’affrontent paysages et animaux',
+      'Défendre <b>son équipe</b> à travers des questions sur <b>les tableaux</b> qui nous entourent',
+    ],
     img: '/img/card/zizanie.jpg',
     alt: 'Image du quiz interactif La Zizanie',
     modal: 'modal-zizanie',
   },
-  'cartes-cartels': {
-    titre: 'Cartes & Cartels',
-    type: 'Expérience interactive | MUSBA',
-    description: 'Une expérience interactive pour découvrir les œuvres du MUSBA, à Bordeaux, en jouant.',
-    img: '/img/card/cartesCartels.jpg',
-    alt: 'Image du quiz Cartes & Cartels',
-    modal: 'modal-cartes-cartels',
-  },
   bikers: {
-    titre: 'Bikers au grand cœur',
+    titre: 'Bikers au Grand cœur',
     type: 'Jeu de société | Association',
-    description: 'Un jeu de société créé sur mesure pour une association.',
+    points: [
+      '<b>Le jeu de société</b> pour permettre à tous de parler <b>du harcèlement</b>',
+      'À imprimer, découper, mettre en place et jouer <b>chez soi</b>',
+    ],
     img: '/img/card/biker.jpg',
     alt: 'Image du jeu de société Bikers au Grand cœur',
     modal: 'modal-bikers',
   },
   'coop-cook': {
-    titre: 'Coop’ Cook',
+    titre: 'Coop’Cook',
     type: 'Jeu vidéo multijoueur',
-    description: 'Un jeu vidéo multijoueur à jouer en équipe.',
+    points: [
+      '<b>Le jeu vidéo</b> pour cuisiner à <b>deux</b>',
+      'Apprendre des recettes <b>équilibrées</b> tout en <b>s’amusant</b>',
+    ],
     img: '/img/card/coopCook.jpg',
     alt: 'Image du jeu vidéo Coop’Cook',
     modal: 'modal-coop-cook',
   },
-  'save-seamulator': {
-    titre: 'Save Seamulator',
-    type: 'Jeu vidéo | Association',
-    description: 'Un jeu vidéo réalisé pour une association.',
-    img: '/img/card/saveSeamulator.jpg',
-    alt: 'Image du jeu vidéo Save Seamulator',
-    modal: 'modal-save-seamulator',
-  },
-  zemblanite: {
-    titre: 'Zemblanité',
-    type: 'Jeu vidéo',
-    description: 'Un jeu vidéo conçu par l’équipe de Loooper!',
-    img: '/img/card/zemblanite.jpg',
-    alt: 'Image du jeu vidéo Zemblanité',
-    modal: 'modal-zemblanite',
+  'cartes-cartels': {
+    titre: 'Cartes & Cartels',
+    type: 'Expérience interactive | MUSBA',
+    points: [
+      '<b>Le quiz</b> pour se défier entre amis',
+      'Tout savoir sur <b>les cartels des œuvres</b> du MusBa',
+    ],
+    img: '/img/card/cartesCartels.jpg',
+    alt: 'Image du quiz Cartes & Cartels',
+    modal: 'modal-cartes-cartels',
   },
   'koti-fight': {
     titre: 'Koti’Fight',
     type: 'Média ludique | Application',
-    description:
-      'Une application pour démêler le vrai du faux : chaque jour, on défend son équipe.',
+    points: [
+      'L’appli pour démêler <b>le vrai du faux</b>',
+      'Défendre <b>son équipe</b> chaque jour',
+    ],
     img: '/img/card/kotiFight.jpg',
     alt: 'Image du média ludique Koti’Fight',
     modal: 'modal-koti-fight',
   },
-  scratch: {
-    titre: 'Atelier Scratch',
-    type: 'Atelier | Collège',
-    description:
-      'Accompagnement de collégiens dans la création d’un serious game pour apprendre et sensibiliser à la protection de la biodiversité marine.',
-    img: '/img/card/scratch.jpg',
-    alt: 'Image des ateliers sur scratch',
-    modal: 'modal-scratch',
+  zemblanite: {
+    titre: 'Zemblanité',
+    type: 'Jeu vidéo',
+    points: [
+      '<b>Le jeu vidéo</b> pour empêcher la fin du monde',
+      '<b>Mourir et recommencer</b> pour démêler <b>les énigmes</b> de la survie de l’humanité',
+    ],
   },
 };
 
@@ -279,7 +287,7 @@ export const secteurs: Secteur[] = [
       },
     ],
     projets: ['zizanie', 'cartes-cartels'],
-    
+
     chiffre: {
       valeur: '300',
       texte: 'groupes et familles ont découvert des œuvres par le jeu',

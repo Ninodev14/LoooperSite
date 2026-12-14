@@ -265,8 +265,11 @@ const schemaJson = [
     projets.length > 0 && (
       <>
         <div class="large-spacing" />
+        <div class="large-spacing" />
         <section class="container-width" data-reveal="up" data-reveal-delay="100">
-          <h2 class="h2 black white-border">Des exemples de projets qui pourrait vous intéresser</h2>
+          <h2 class="h2 black white-border">
+            Des exemples de projets qui pourrait vous intéresser
+          </h2>
           <div class="small-medium-spacing" />
           <div class="card-info-wrap card-info-wrap-left">
             {projets.map((p, i) => {
@@ -281,7 +284,11 @@ const schemaJson = [
                         {p.titre}
                       </h3>
                       <p class="black realisation-type">{p.type}</p>
-                      <p class="black">{p.description}</p>
+                      <ul>
+                        {p.points.map((point) => (
+                          <li class="text-typo black" set:html={point} />
+                        ))}
+                      </ul>
                     </div>
                     <div class="card-info-container-text-center-btn">
                       <button
