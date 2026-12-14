@@ -16,7 +16,7 @@ const besoinsPaths = [
 const isHome = currentPath === '/';
 const isFormats = currentPath === '/formats/' || currentPath.startsWith('/formats/');
 const isBesoins = besoinsPaths.includes(currentPath);
-const isVotreSecteur = currentPath === '/votre-secteur/' || currentPath.startsWith('/secteur/');
+const isVotreSecteur = currentPath === '/secteur/' || currentPath.startsWith('/secteur/');
 const isEquipe = currentPath === '/equipe/';
 const isProjets = currentPath === '/projets/';
 const isRessources = currentPath.startsWith('/ressources');
@@ -44,7 +44,7 @@ const activeClassBlue = 'highlight blue black white-border-small';
         <div class="dropdown">
           <div class:list={['dropdown-text-arrow', isVotreSecteur && activeClassPurple]}>
             <a
-              href="/votre-secteur/"
+              href="/secteur/"
               class:list={[
                 'header-typo-pc link-underline-fill',
                 isVotreSecteur && 'white-border-small black ',
@@ -60,9 +60,9 @@ const activeClassBlue = 'highlight blue black white-border-small';
             <a
               class:list={[
                 'header-typo-pc',
-                currentPath === '/secteur/serious-game-musee/' && 'link-underline',
+                currentPath === '/secteur/musees-patrimoine/' && 'link-underline',
               ]}
-              href="/secteur/serious-game-musee/">Musées et patrimoine</a
+              href="/secteur/musees-patrimoine/">Musées et patrimoine</a
             >
             <a
               class:list={[
@@ -400,7 +400,7 @@ const activeClassBlue = 'highlight blue black white-border-small';
 
         <div class="btn-slide-container">
           <a
-            href="/votre-secteur/"
+            href="/secteur/"
             class:list={['h3', isVotreSecteur && 'highlight purple black white-border-small']}>
             <img class="img-logo" src="/svg/header/secteur.svg" alt="" />
             Votre secteur
@@ -456,8 +456,8 @@ const activeClassBlue = 'highlight blue black white-border-small';
             <img src="/svg/arrowW.svg" alt="" />
           </button>
           <a
-            class:list={['h3', currentPath === '/secteur/serious-game-musee/' && 'link-underline']}
-            href="/secteur/serious-game-musee/">Musées et patrimoine</a
+            class:list={['h3', currentPath === '/secteur/musees-patrimoine/' && 'link-underline']}
+            href="/secteur/musees-patrimoine/">Musées et patrimoine</a
           >
           <a
             class:list={['h3', currentPath === '/secteur/serious-game-ecole/' && 'link-underline']}

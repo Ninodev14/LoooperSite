@@ -1,7 +1,7 @@
 ---
 /**
  * src/pages/secteur/[secteur].astro
- * Génère /secteur/serious-game-musee/, /secteur/serious-game-ecole/,
+ * Génère /secteur/musees-patrimoine/, /secteur/serious-game-ecole/,
  * /secteur/jeu-entreprise-rse/, /secteur/jeu-interactif-tourisme/,
  * /secteur/jeu-interactif-zoo/ à partir de src/data/secteurs.ts.
  * Même gabarit que les pages « besoins » (ex. renforcer-cohesion.astro).
@@ -87,7 +87,7 @@ const schemaJson = [
     name: s.title,
     description: s.description,
     url,
-    areaServed: 'Nouvelle-Aquitaine',
+    areaServed: 'France',
     provider: {
       '@type': 'Organization',
       name: 'Loooper!',
@@ -195,7 +195,7 @@ const schemaJson = [
   <div class="large-spacing"></div>
 
   <section class="container-width" data-reveal="up" data-reveal-delay="100">
-    <h2 class="h2 black white-border">Ce que nous pouvons faire pour vous</h2>
+    <h2 class="h2 black white-border">Par où commencer ensemble ?</h2>
     <div class="small-medium-spacing"></div>
     <div class="card-info-wrap">
       {
@@ -266,7 +266,7 @@ const schemaJson = [
       <>
         <div class="large-spacing" />
         <section class="container-width" data-reveal="up" data-reveal-delay="100">
-          <h2 class="h2 black white-border">Nos réalisations</h2>
+          <h2 class="h2 black white-border">Des exemples de projets qui pourrait vous intéresser</h2>
           <div class="small-medium-spacing" />
           <div class="card-info-wrap card-info-wrap-left">
             {projets.map((p, i) => {
@@ -314,7 +314,7 @@ const schemaJson = [
         <div class="large-spacing" />
         <section class="container-width backgroundBrushType3">
           <div data-reveal="up" data-reveal-delay="100">
-            <h2 class="h2 black white-border">Ils sont entrés dans le jeu...</h2>
+            <h2 class="h2 black white-border">Iels sont entrés dans le jeu...</h2>
             <div class="small-medium-spacing" />
             <div class="avis-container">
               {s.avis.map((a, i) => (
@@ -360,7 +360,7 @@ const schemaJson = [
     <div class="small-medium-spacing"></div>
 
     <div class="secteur-btn-wrap">
-      <a href="/votre-secteur/" class="text-typo btn-project btn-white-background">
+      <a href="/secteur/" class="text-typo btn-project btn-white-background">
         <span>Explorer tous les secteurs</span>
       </a>
     </div>

@@ -122,9 +122,9 @@ export const PROJETS: Record<ProjetId, Projet> = {
   zizanie: {
     titre: 'La Zizanie',
     type: 'Expérience interactive | MUSBA',
-    description: 'Un quiz interactif conçu pour le MUSBA, le musée des Beaux-Arts de Bordeaux.',
+    description: "Former une équipe avec d'autres visiteurs et découvrir des tableaux à travers des questions",
     img: '/img/card/zizanie.jpg',
-    alt: 'Image représentant le quizz interactif La Zizanie',
+    alt: 'Image du quiz interactif La Zizanie',
     modal: 'modal-zizanie',
   },
   'cartes-cartels': {
@@ -132,7 +132,7 @@ export const PROJETS: Record<ProjetId, Projet> = {
     type: 'Expérience interactive | MUSBA',
     description: 'Une expérience interactive pour découvrir les œuvres du MUSBA, à Bordeaux, en jouant.',
     img: '/img/card/cartesCartels.jpg',
-    alt: 'Image représentant le quizz interactif Cartes & Cartels',
+    alt: 'Image du quiz Cartes & Cartels',
     modal: 'modal-cartes-cartels',
   },
   bikers: {
@@ -140,7 +140,7 @@ export const PROJETS: Record<ProjetId, Projet> = {
     type: 'Jeu de société | Association',
     description: 'Un jeu de société créé sur mesure pour une association.',
     img: '/img/card/biker.jpg',
-    alt: 'Image représentant le jeu de société Bikers au grand cœur',
+    alt: 'Image du jeu de société Bikers au Grand cœur',
     modal: 'modal-bikers',
   },
   'coop-cook': {
@@ -148,7 +148,7 @@ export const PROJETS: Record<ProjetId, Projet> = {
     type: 'Jeu vidéo multijoueur',
     description: 'Un jeu vidéo multijoueur à jouer en équipe.',
     img: '/img/card/coopCook.jpg',
-    alt: 'Image représentant le jeu vidéo Coop’ Cook',
+    alt: 'Image du jeu vidéo Coop’Cook',
     modal: 'modal-coop-cook',
   },
   'save-seamulator': {
@@ -156,7 +156,7 @@ export const PROJETS: Record<ProjetId, Projet> = {
     type: 'Jeu vidéo | Association',
     description: 'Un jeu vidéo réalisé pour une association.',
     img: '/img/card/saveSeamulator.jpg',
-    alt: 'Image représentant le projet Save Seamulator',
+    alt: 'Image du jeu vidéo Save Seamulator',
     modal: 'modal-save-seamulator',
   },
   zemblanite: {
@@ -164,7 +164,7 @@ export const PROJETS: Record<ProjetId, Projet> = {
     type: 'Jeu vidéo',
     description: 'Un jeu vidéo conçu par l’équipe de Loooper!',
     img: '/img/card/zemblanite.jpg',
-    alt: 'Image représentant le jeu vidéo Zemblanité',
+    alt: 'Image du jeu vidéo Zemblanité',
     modal: 'modal-zemblanite',
   },
   'koti-fight': {
@@ -173,7 +173,7 @@ export const PROJETS: Record<ProjetId, Projet> = {
     description:
       'Une application pour démêler le vrai du faux : chaque jour, on défend son équipe.',
     img: '/img/card/kotiFight.jpg',
-    alt: 'Image représentant le média ludique Koti’Fight',
+    alt: 'Image du média ludique Koti’Fight',
     modal: 'modal-koti-fight',
   },
   scratch: {
@@ -182,7 +182,7 @@ export const PROJETS: Record<ProjetId, Projet> = {
     description:
       'Accompagnement de collégiens dans la création d’un serious game pour apprendre et sensibiliser à la protection de la biodiversité marine.',
     img: '/img/card/scratch.jpg',
-    alt: 'Image représentant les ateliers sur Scratch',
+    alt: 'Image des ateliers sur scratch',
     modal: 'modal-scratch',
   },
 };
@@ -222,11 +222,11 @@ export interface Secteur {
 export const secteurs: Secteur[] = [
   /* ------------------------------------------------------------------ */
   {
-    slug: 'serious-game-musee',
+    slug: 'musees-patrimoine',
     nav: 'Musées et patrimoine',
-    title: 'Jeux interactifs pour musées, Bordeaux',
+    title: 'Jeux interactifs pour musées et patrimoine',
     description:
-      'Vos collections méritent d’être jouées, pas seulement regardées. À Bordeaux, nous créons des quiz, enquêtes et jeux de médiation sur mesure pour les musées.',
+      'Vos collections méritent d’être jouées, pas seulement regardées. À Bordeaux, nous créons des quiz, enquêtes et jeux sur mesure pour les musées et les établissements culturels.',
     h1: {
       avant: 'Loooper! c’est des ',
       mots: ['jeux', 'interactifs'],
@@ -234,7 +234,7 @@ export const secteurs: Secteur[] = [
     },
     introTitre: 'Et si vos collections devenaient un terrain de jeu ?',
     intro:
-      'Une collection est riche, mais pas toujours facile d’accès. Chez <b>Loooper!</b>, nous transformons <b>vos œuvres, vos récits et vos savoirs</b> en <b>jeux interactifs de médiation</b> qui donnent envie d’observer, de chercher et de comprendre. Le visiteur devient <b>acteur de sa visite</b>. Chaque expérience est pensée <b>accessible, inclusive et éco-conçue</b>.',
+      'Chaque collection est riche, mais pas toujours facile d’accès. Chez <b>Loooper!</b>, nous transformons <b>vos œuvres, vos récits et vos savoirs</b> en <b>expériences interactives</b> qui donnent envie d’observer, de chercher et de comprendre. Les visiteurs et visiteuses deviennent <b>acteurs de leur visite</b>. Chaque expérience est pensée <b>accessible, inclusive et éco-conçue</b>.',
     cta: 'Parler de mon musée',
     illustration: { img: '/svg/neonVertion/art.svg', etoiles: 'Blue' },
     bandeau: 'Blue',
@@ -242,21 +242,21 @@ export const secteurs: Secteur[] = [
       {
         titre: 'Valoriser vos collections',
         texte:
-          'Quiz, enquêtes, jeux de cartes ou jeux de piste : le visiteur regarde les œuvres plus longtemps et retient davantage.',
+          "Quiz, enquêtes, jeux de cartes, jeux de piste ou autres : le public regarde les œuvres avce plus d'intérêt et retient davantage.",
         couleur: 'orange',
         lien: { href: '/apprendre-ludique/', label: 'Apprendre avec le ludique' },
       },
       {
         titre: 'Accueillir tous les publics',
         texte:
-          'Familles, groupes scolaires, adultes : nous adaptons les niveaux, les formats et l’accessibilité (contrastes, lecture, sons) pour que chacun trouve sa place dans la visite.',
+          'Familles, groupes scolaires, adultes ou plus jeunes : nous adaptons les niveaux, les formats et l’accessibilité (contrastes, lecture, sons) pour que chacune et chacun trouve sa place durant la visite.',
         couleur: 'purple',
-        lien: { href: '/creer-interaction-sociale/', label: 'Créer de l’interaction' },
+        lien: { href: '/accueillir-tous-publics/', label: 'Accueillir tous les publics' },
       },
       {
         titre: 'Prolonger la visite',
         texte:
-          'Sur borne, sur smartphone ou en version papier : le jeu peut vivre dans les salles, pendant un atelier ou chez le visiteur, une fois la visite terminée.',
+          'Sur borne, sur smartphone ou en version papier : le jeu peut prendre vie dans les salles, pendant un atelier ou une fois la visite terminée.',
         couleur: 'blue',
         lien: { href: '/communiquer-autrement/', label: 'Communiquer autrement' },
       },
@@ -265,20 +265,21 @@ export const secteurs: Secteur[] = [
       {
         id: 'quiz',
         texte:
-          'Transformez <b>vos collections</b> en défi : le visiteur observe, compare et <b>retient</b>, sans que la médiation devienne scolaire.',
+          'Transformez <b>vos collections</b> en défi : le public observe, compare et <b>retient</b>, sans que la médiation ne devienne trop scolaire.',
       },
       {
         id: 'geocaching',
         texte:
-          'Faites explorer <b>les salles ou le quartier</b> grâce à des énigmes : un parcours qui prolonge <b>la visite</b> au-delà des murs.',
+          'Faites explorer <b>des salles ou des endroits</b> grâce à des énigmes : un parcours qui prolonge <b>la visite</b> au-delà des murs.',
       },
       {
         id: 'jeu-societe',
         texte:
-          'Rassemblez les visiteurs autour d’un plateau inspiré <b>de vos collections</b> : on joue, on échange et on <b>apprend sans s’en rendre compte</b>.',
+          'Rassemblez tout le monde autour d’un plateau inspiré <b>de vos intérets</b> : on joue, on échange et on <b>apprend sans même s’en rendre compte</b>.',
       },
     ],
     projets: ['zizanie', 'cartes-cartels'],
+    
     chiffre: {
       valeur: '300',
       texte: 'groupes et familles ont découvert des œuvres par le jeu',
@@ -303,7 +304,7 @@ export const secteurs: Secteur[] = [
   {
     slug: 'serious-game-ecole',
     nav: 'Écoles et éducation',
-    title: 'Atelier serious game pour collèges, Bordeaux',
+    title: 'Atelier serious game pour établissements scolaires, Bordeaux',
     description:
       'Et si vos élèves créaient leur propre jeu, avec nous à leurs côtés ? Ateliers de serious game et jeux pédagogiques sur mesure pour collèges, à Bordeaux.',
     h1: {
