@@ -185,13 +185,27 @@ export const PROJETS: Record<ProjetId, Projet> = {
     alt: 'Image du média ludique Koti’Fight',
     modal: 'modal-koti-fight',
   },
-  'zemblanite': {
+  zemblanite: {
     titre: 'Zemblanité',
     type: 'Jeu vidéo',
     points: [
       '<b>Le jeu vidéo</b> pour empêcher la fin du monde',
       '<b>Mourir et recommencer</b> pour démêler <b>les énigmes</b> de la survie de l’humanité',
     ],
+    img: '/img/card/zemblanite.jpg',
+    alt: 'Image du jeu vidéo Zemblanité',
+    modal: 'modal-zemblanite',
+  },
+  scratch: {
+    titre: 'Atelier Scratch',
+    type: 'Atelier | Collège',
+    points: [
+      '<b>Accompagnement</b> de collégiens pour la création d’un <b>serious game</b>',
+      '<b>Apprendre et sensibiliser</b> sur <b>la protection</b> de la biodiversité marine',
+    ],
+    img: '/img/card/scratch.jpg',
+    alt: 'Image des ateliers sur scratch',
+    modal: 'modal-scratch',
   },
 };
 
