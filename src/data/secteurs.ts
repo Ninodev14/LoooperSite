@@ -165,7 +165,7 @@ export const PROJETS: Record<ProjetId, Projet> = {
   },
   'cartes-cartels': {
     titre: 'Cartes & Cartels',
-    type: 'Expérience interactive | MUSBA',
+    type: 'Quizz | MUSBA',
     points: [
       '<b>Le quiz</b> pour se défier entre amis',
       'Tout savoir sur <b>les cartels des œuvres</b> du MusBa',
@@ -176,7 +176,7 @@ export const PROJETS: Record<ProjetId, Projet> = {
   },
   'koti-fight': {
     titre: 'Koti’Fight',
-    type: 'Média ludique | Application',
+    type: 'Média ludique | Maquette',
     points: [
       'L’appli pour démêler <b>le vrai du faux</b>',
       'Défendre <b>son équipe</b> chaque jour',
@@ -185,7 +185,7 @@ export const PROJETS: Record<ProjetId, Projet> = {
     alt: 'Image du média ludique Koti’Fight',
     modal: 'modal-koti-fight',
   },
-  zemblanite: {
+  'zemblanite': {
     titre: 'Zemblanité',
     type: 'Jeu vidéo',
     points: [
