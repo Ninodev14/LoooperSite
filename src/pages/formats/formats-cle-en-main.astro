@@ -8,6 +8,7 @@ import icoBrain from '/svg/ico/ico-brain.svg?raw';
 import icoSpiral from '/svg/ico/ico-spiral.svg?raw';
 import icoKey from '/svg/ico/ico-key.svg?raw';
 import icoCompass from '/svg/ico/ico-compass.svg?raw';
+import icoController from '/svg/ico/ico-controller.svg?raw';
 ---
 
 <BaseLayout
@@ -79,6 +80,7 @@ import icoCompass from '/svg/ico/ico-compass.svg?raw';
           <div class="card-info-container-text">
             <div class="card-info-container-text-alignement">
               <h3 class="h3 black white-border highlight-no-annim orange">Le Quiz Loooper!</h3>
+              <p class="black realisation-type">Quiz</p>
               <ul>
                 <li class="text-typo black">Tester ses connaissances</li>
                 <li class="text-typo black">Se défier sur des sujets</li>
@@ -121,6 +123,7 @@ import icoCompass from '/svg/ico/ico-compass.svg?raw';
           <div class="card-info-container-text">
             <div class="card-info-container-text-alignement">
               <h3 class="h3 black white-border highlight-no-annim purple">Le fil de Loooper!</h3>
+              <p class="black realisation-type">Histoire interactive</p>
               <ul>
                 <li class="text-typo black">Lire une histoire qui s'écrit sous nos yeux</li>
                 <li class="text-typo black">Transformer le récit en fonction de ses choix</li>
@@ -163,6 +166,7 @@ import icoCompass from '/svg/ico/ico-compass.svg?raw';
           <div class="card-info-container-text">
             <div class="card-info-container-text-alignement">
               <h3 class="h3 black white-border highlight-no-annim blue">L'évasion Loooper!</h3>
+              <p class="black realisation-type">Escape game numérique</p>
               <ul>
                 <li class="text-typo black">Résoudre des énigmes seul ou à plusieurs</li>
                 <li class="text-typo black">S’immerger dans un univers captivant</li>
@@ -205,6 +209,7 @@ import icoCompass from '/svg/ico/ico-compass.svg?raw';
           <div class="card-info-container-text">
             <div class="card-info-container-text-alignement">
               <h3 class="h3 black white-border highlight-no-annim orange">La chasse Loooper!</h3>
+              <p class="black realisation-type">Géocaching</p>
               <ul>
                 <li class="text-typo black">Se déplacer de coordonnées en coordonnées</li>
                 <li class="text-typo black">Trouver les indications pour avancer</li>
@@ -216,6 +221,49 @@ import icoCompass from '/svg/ico/ico-compass.svg?raw';
                 target="_blank"
                 href="https://templategeocaching.netlify.app/"
                 aria-label="Tester le géocaching">
+                <span class="btn-play-with-text">
+                  Tester le format
+                  <svg
+                    class="icon-play"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="1.4rem"
+                    height="1.4rem"
+                    aria-hidden="true"
+                    focusable="false">
+                    <path
+                      d="M8 7.2L8 16.8Q8 19 9.85 17.82L17.15 13.18Q19 12 17.15 10.82L9.85 6.18Q8 5 8 7.2Z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                      stroke-linecap="round"></path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-info-container card-info-animated card-info-container-purple">
+          <div class="card-info-visual card-info-visual-purple" aria-hidden="true">
+            <Fragment set:html={icoController} />
+          </div>
+          <div class="card-info-container-text">
+            <div class="card-info-container-text-alignement">
+              <h3 class="h3 black white-border highlight-no-annim purple">La quête de Looopy</h3>
+              <p class="black realisation-type">Jeu vidéo</p>
+              <ul>
+                <li class="text-typo black">Explorer un univers et relever des défis</li>
+                <li class="text-typo black">Apprendre tout en s'amusant</li>
+              </ul>
+            </div>
+            <div class="card-info-container-text-center-btn">
+              <a
+                class="text-typo btn-project btn-modal btn-white-background btn-play"
+                target="_blank"
+                href="https://looopertemplatevideo.netlify.app/"
+                aria-label="Tester le jeu vidéo">
                 <span class="btn-play-with-text">
                   Tester le format
                   <svg

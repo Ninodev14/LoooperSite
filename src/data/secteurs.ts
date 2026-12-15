@@ -236,13 +236,12 @@ export interface Secteur {
   besoins: Besoin[];
   formats: { id: FormatId; texte?: string }[];
   projets: ProjetId[];
-  chiffre?: { valeur: string; texte: string };
+  chiffre?: { valeur: string; texte: string; couleur: Couleur };
   avis?: Avis[];
   faq: { q: string; a: string }[];
 }
 
 export const secteurs: Secteur[] = [
-  /* ------------------------------------------------------------------ */
   {
     slug: 'musees-patrimoine',
     nav: 'Musées et patrimoine',
@@ -301,10 +300,10 @@ export const secteurs: Secteur[] = [
       },
     ],
     projets: ['zizanie', 'cartes-cartels'],
-
     chiffre: {
       valeur: '300',
       texte: 'groupes et familles ont découvert des œuvres par le jeu',
+      couleur: 'orange',
     },
     faq: [
       {
@@ -385,6 +384,7 @@ export const secteurs: Secteur[] = [
     chiffre: {
       valeur: '150',
       texte: 'élèves accompagnés dans la création de serious games',
+      couleur: 'blue',
     },
     avis: [
       {
@@ -428,7 +428,7 @@ export const secteurs: Secteur[] = [
       apres: ' pour vos équipes',
     },
     introTitre:
-      'Des <b>ateliers ludiques</b> qui créent du lien entre collaboratrices et collaborateurs ? Une <b>démarche RSE</b> que vos équipes vont vraiment s’approprier&nbsp;?',
+      'Et si vos <b>ateliers ludiques</b> soudaient vos équipes et faisaient vivre votre <b>RSE</b>&nbsp;?',
     intro:
       'Un livret ne se lit qu’une fois. Un jeu se discute et se rejoue. Chez <b>Loooper!</b>, nous transformons <b>vos enjeux</b> en <b>expériences collectives</b> qui font passer des messages et <b>créent du lien entre collègues</b>. Chaque expérience est pensée <b>accessible, inclusive et éco-conçue</b>.',
     cta: 'Parler de mon entreprise',
@@ -553,6 +553,7 @@ export const secteurs: Secteur[] = [
     chiffre: {
       valeur: '96',
       texte: 'enfants et parents sont venus jouer et apprendre en famille avec Loooper!',
+      couleur: 'purple',
     },
     faq: [
       {
@@ -632,6 +633,7 @@ export const secteurs: Secteur[] = [
     chiffre: {
       valeur: '3',
       texte: 'conférences données sur la biodiversité marine',
+      couleur: 'purple',
     },
     faq: [
       {

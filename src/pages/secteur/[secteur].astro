@@ -77,7 +77,6 @@ const modalesUtilisees = [
 
 const faqCouleur = secteurs.indexOf(s) % 2 === 0 ? 'purple' : 'blue';
 const arrowCouleurs = ['orange', 'purple', 'blue'];
-
 const faqColonnes = [s.faq.filter((_, i) => i % 2 === 0), s.faq.filter((_, i) => i % 2 === 1)];
 
 const schemaJson = [
@@ -166,7 +165,8 @@ const schemaJson = [
             <>
               <div class="small-spacing" />
               <p>
-                Déjà <b class="highlight purple">{s.chiffre.valeur}</b> {s.chiffre.texte}.
+                Déjà <b class={`highlight ${s.chiffre.couleur}`}>{s.chiffre.valeur}</b>{' '}
+                {s.chiffre.texte}.
               </p>
             </>
           )
@@ -211,7 +211,9 @@ const schemaJson = [
                 <p class="black" set:html={b.texte} />
               </div>
               <div class="card-info-container-text-center-btn">
-                <a href={`/besoins${b.lien.href}`} class="text-typo btn-project btn-white-background">
+                <a
+                  href={`/besoins${b.lien.href}`}
+                  class="text-typo btn-project btn-white-background">
                   <span>{b.lien.label}</span>
                 </a>
               </div>
