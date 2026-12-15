@@ -495,15 +495,15 @@ export const secteurs: Secteur[] = [
   {
     slug: 'tourisme-terrritoires',
     nav: 'Tourisme et territoires',
-    title: 'Jeu de piste et parcours ludique touristique',
+    title: 'Expériences ludiques pour lieux touristiques',
     description:
-      'Vos visiteurs veulent participer, pas seulement regarder. Nous créons des jeux de piste et des parcours ludiques pour faire vivre vos sites et vos territoires.',
+      'Votre public veut participer, pas seulement regarder. Nous créons des expériences interactives et des parcours ludiques pour faire vivre vos sites et vos territoires.',
     h1: {
       avant: 'Loooper! c’est des ',
-      mots: ['parcours', 'ludiques'],
-      apres: ' pour le tourisme',
+      mots: ['expériences', 'ludiques'],
+      apres: ' pour le tourisme et les territoires',
     },
-    introTitre: 'Et si la visite d’un lieu devenait une aventure ?',
+    introTitre: 'Et si la visite d’un lieu devenait une aventure ludique ?',
     intro:
       'Les visiteurs ne veulent plus seulement regarder : ils veulent participer. Pour un site de visite, un office de tourisme ou tout un territoire, nous créons des <b>jeux de piste, quiz et parcours interactifs</b> qui font découvrir <b>votre patrimoine, vos histoires et vos paysages</b> en jouant, <b>à leur rythme</b>. Chaque expérience est pensée <b>accessible, inclusive et éco-conçue</b>.',
     cta: 'Parler de mon site',
