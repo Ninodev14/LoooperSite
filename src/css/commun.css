@@ -524,6 +524,37 @@ body.no-animation .backgroundBrushType1::before {
   border: 5px solid #000;
   background: #fff;
   overflow: hidden;
+  transition:
+    transform 0.45s cubic-bezier(0.25, 1.6, 0.5, 1),
+    box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+  .card-info-container:hover {
+    transform: translate(-6px, -6px) rotate(-0.6deg);
+  }
+
+  .card-info-container-orange:hover {
+    box-shadow: 18px 18px 0 0 #f6b254;
+  }
+
+  .card-info-container-purple:hover {
+    box-shadow: 18px 18px 0 0 #bb6ef6;
+  }
+
+  .card-info-container-blue:hover {
+    box-shadow: 18px 18px 0 0 #3c61f5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-info-container {
+    transition: none;
+  }
+
+  .card-info-container:hover {
+    transform: none;
+  }
 }
 
 .card-info-container-orange {
@@ -774,6 +805,12 @@ body.no-animation .backgroundBrushType1::before {
   padding: 6px 8px !important;
   color: #000;
 }
+.btn-play-with-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+}
 
 .btn-play .icon-play {
   display: block;
@@ -873,7 +910,6 @@ body.no-animation .backgroundBrushType1::before {
   filter: invert(1);
 }
 
-/* Les cercles de fond (pseudo-éléments) */
 .btn-project::before,
 .btn-project::after,
 .btn-project span::before {
@@ -1757,31 +1793,33 @@ input[type='checkbox']::after {
   margin-top: 1rem;
 }
 
-
 /* Long Card */
-
 .long-card {
+  --accent: #f6b254;
   border-radius: 30px;
   border: 5px solid #000;
   background: #fff;
-  box-shadow: 12px 12px 0 0 #f6b254;
+  box-shadow: 12px 12px 0 0 var(--accent);
   display: flex;
   z-index: 0;
   overflow: hidden;
   width: 70vw;
   min-width: 800px;
+  transition:
+    transform 0.45s cubic-bezier(0.25, 1.6, 0.5, 1),
+    box-shadow 0.45s cubic-bezier(0.25, 1.6, 0.5, 1);
 }
 
 .long-card-orange {
-  box-shadow: 12px 12px 0 0 #f6b254;
+  --accent: #f6b254;
 }
 
 .long-card-purple {
-  box-shadow: 12px 12px 0 0 #bb6ef6;
+  --accent: #bb6ef6;
 }
 
 .long-card-blue {
-  box-shadow: 12px 12px 0 0 #3c61f5;
+  --accent: #3c61f5;
 }
 
 .long-card img {
@@ -1806,6 +1844,24 @@ input[type='checkbox']::after {
 
 .long-card-text-content p {
   padding-right: 20%;
+}
+
+@media (hover: hover) {
+  .long-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 12px 20px 0 0 var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .long-card {
+    transition: none;
+  }
+
+  .long-card:hover {
+    transform: none;
+    box-shadow: 12px 12px 0 0 var(--accent);
+  }
 }
 
 @media screen and (min-width: 1101px) {
@@ -1921,7 +1977,6 @@ input[type='checkbox']::after {
   margin: 0 auto;
   max-width: calc(4 * 14rem + 4 * 3rem);
 }
-
 
 .mini-card-container a {
   transition: all 0.2s;

@@ -425,7 +425,7 @@
   overflow: hidden;
   border-radius: 20px;
   display: grid;
-  gap: 0.2rem; 
+  gap: 0.2rem;
   grid-template-columns: repeat(3, 10vw);
   grid-template-rows: repeat(3, 10vw);
   background: #fff;
@@ -531,6 +531,10 @@
   font-size: 6rem;
   line-height: 1;
   display: inline-grid;
+  --outline: #000;
+  filter: drop-shadow(3px 0 0 var(--outline)) drop-shadow(-3px 0 0 var(--outline))
+    drop-shadow(0 3px 0 var(--outline)) drop-shadow(0 -3px 0 var(--outline))
+    drop-shadow(6px 6px 0 var(--outline));
   font-variant-numeric: tabular-nums;
 }
 
@@ -907,7 +911,6 @@ body:has(.number-container.playing) .numhunt-hud {
   animation: numBump 0.3s ease-out;
 }
 
-/* ---- Mode "sans animation" : le jeu reste jouable ---- */
 body.no-animation .numhunt-hud {
   animation: none !important;
 }
@@ -1000,12 +1003,12 @@ body.no-animation .number-container.playing .number-item.hit .number-value {
 }
 
 .numhunt-keys summary::marker {
-  content: "";
+  content: '';
 }
 
 /* triangle arrondi, en ligne avec le texte */
 .numhunt-keys summary::before {
-  content: "";
+  content: '';
   display: inline-block;
   width: 0.9em;
   height: 0.9em;

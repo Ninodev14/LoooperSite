@@ -1,13 +1,8 @@
 ---
 /**
  * pages/formats-cle-en-main.astro — Nos formats clé en main
- * Uniquement les formats testables (quiz, histoire interactive, escape game, géocaching).
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Quiz from '../../components/Modal/Quiz.astro';
-import HistoireInteractive from '../../components/Modal/HistoireInteractive.astro';
-import EscapeGame from '../../components/Modal/EscapeGame.astro';
-import GeoCaching from '../../components/Modal/Geocaching.astro';
 
 import icoBrain from '/svg/ico/ico-brain.svg?raw';
 import icoSpiral from '/svg/ico/ico-spiral.svg?raw';
@@ -39,7 +34,7 @@ import icoCompass from '/svg/ico/ico-compass.svg?raw';
         <span class="paterneTitle paterneTitlePurple">main</span><span class="paterneTitleContour"
           >main</span
         >
-      </div>, prêts à jouer !
+      </div> , prêts à jouer !
     </h1>
   </section>
 
@@ -64,8 +59,8 @@ import icoCompass from '/svg/ico/ico-compass.svg?raw';
       <div class="small-medium-spacing"></div>
       <div class="cle-en-main-intro">
         <p>
-          Ces formats sont <b class="highlight purple">déjà conçus</b>. Essayez-les en
-          ligne, puis on les adapte à <b>vos couleurs</b> avec <b>vos contenus</b>.
+          Ces formats sont <b class="highlight purple">déjà conçus</b>. Essayez-les en ligne, puis
+          on les adapte à <b>vos couleurs</b> avec <b>vos contenus</b>.
         </p>
         <p>
           Vous le recevez <b>prêt à être utilisé</b>, sans prise de tête.
@@ -77,32 +72,68 @@ import icoCompass from '/svg/ico/ico-compass.svg?raw';
 
     <div data-reveal="up" data-reveal-delay="150">
       <div class="card-info-wrap">
-        <article class="card-info-container card-info-animated card-info-container-purple">
-          <div class="card-info-visual card-info-visual-purple" aria-hidden="true">
+        <article class="card-info-container card-info-animated card-info-container-orange">
+          <div class="card-info-visual card-info-visual-orange" aria-hidden="true">
             <Fragment set:html={icoBrain} />
           </div>
           <div class="card-info-container-text">
             <div class="card-info-container-text-alignement">
-              <h3 class="h3 black white-border highlight-no-annim purple">Le Quiz Loooper!</h3>
+              <h3 class="h3 black white-border highlight-no-annim orange">Le Quiz Loooper!</h3>
               <ul>
                 <li class="text-typo black">Tester ses connaissances</li>
                 <li class="text-typo black">Se défier sur des sujets</li>
               </ul>
             </div>
             <div class="card-info-container-text-center-btn">
-              <button
-                data-modal="modal-quiz"
-                aria-haspopup="dialog"
-                class="text-typo btn-project btn-modal btn-white-background"
-                aria-label="En savoir plus sur le quiz">
-                <span>En savoir plus</span>
-              </button>
               <a
                 class="text-typo btn-project btn-modal btn-white-background btn-play"
                 target="_blank"
                 href="https://templatequizz.netlify.app/"
                 aria-label="Tester le quiz">
-                <span>
+                <span class="btn-play-with-text">
+                  Tester le format
+                  <svg
+                    class="icon-play"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="1.4rem"
+                    height="1.4rem"
+                    aria-hidden="true"
+                    focusable="false">
+                    <path
+                      d="M8 7.2L8 16.8Q8 19 9.85 17.82L17.15 13.18Q19 12 17.15 10.82L9.85 6.18Q8 5 8 7.2Z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                      stroke-linecap="round"></path>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card-info-container card-info-animated card-info-container-purple">
+          <div class="card-info-visual card-info-visual-purple" aria-hidden="true">
+            <Fragment set:html={icoSpiral} />
+          </div>
+          <div class="card-info-container-text">
+            <div class="card-info-container-text-alignement">
+              <h3 class="h3 black white-border highlight-no-annim purple">Le fil de Loooper!</h3>
+              <ul>
+                <li class="text-typo black">Lire une histoire qui s'écrit sous nos yeux</li>
+                <li class="text-typo black">Transformer le récit en fonction de ses choix</li>
+              </ul>
+            </div>
+            <div class="card-info-container-text-center-btn">
+              <a
+                class="text-typo btn-project btn-modal btn-white-background btn-play"
+                target="_blank"
+                href="https://templatehistoire.netlify.app/"
+                aria-label="Tester l'histoire interactive">
+                <span class="btn-play-with-text">
+                  Tester le format
                   <svg
                     class="icon-play"
                     xmlns="http://www.w3.org/2000/svg"
@@ -127,78 +158,24 @@ import icoCompass from '/svg/ico/ico-compass.svg?raw';
 
         <article class="card-info-container card-info-animated card-info-container-blue">
           <div class="card-info-visual card-info-visual-blue" aria-hidden="true">
-            <Fragment set:html={icoSpiral} />
-          </div>
-          <div class="card-info-container-text">
-            <div class="card-info-container-text-alignement">
-              <h3 class="h3 black white-border highlight-no-annim blue">Le fil de Loooper!</h3>
-              <ul>
-                <li class="text-typo black">Lire une histoire qui s'écrit sous nos yeux</li>
-                <li class="text-typo black">Transformer le récit en fonction de ses choix</li>
-              </ul>
-            </div>
-            <div class="card-info-container-text-center-btn">
-              <button
-                data-modal="modal-histoire-interactive"
-                aria-haspopup="dialog"
-                class="text-typo btn-project btn-modal btn-white-background"
-                aria-label="En savoir plus sur les Histoire interactive">
-                <span>En savoir plus</span>
-              </button>
-              <a
-                class="text-typo btn-project btn-modal btn-white-background btn-play"
-                target="_blank"
-                href="https://templatehistoire.netlify.app/"
-                aria-label="Tester l'histoire interactive">
-                <span>
-                  <svg
-                    class="icon-play"
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    width="1.4rem"
-                    height="1.4rem"
-                    aria-hidden="true"
-                    focusable="false">
-                    <path
-                      d="M8 7.2L8 16.8Q8 19 9.85 17.82L17.15 13.18Q19 12 17.15 10.82L9.85 6.18Q8 5 8 7.2Z"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linejoin="round"
-                      stroke-linecap="round"></path>
-                  </svg>
-                </span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card-info-container card-info-animated card-info-container-purple">
-          <div class="card-info-visual card-info-visual-purple" aria-hidden="true">
             <Fragment set:html={icoKey} />
           </div>
           <div class="card-info-container-text">
             <div class="card-info-container-text-alignement">
-              <h3 class="h3 black white-border highlight-no-annim purple">L'évasion Loooper!</h3>
+              <h3 class="h3 black white-border highlight-no-annim blue">L'évasion Loooper!</h3>
               <ul>
                 <li class="text-typo black">Résoudre des énigmes seul ou à plusieurs</li>
                 <li class="text-typo black">S’immerger dans un univers captivant</li>
               </ul>
             </div>
             <div class="card-info-container-text-center-btn">
-              <button
-                data-modal="modal-escape-game"
-                aria-haspopup="dialog"
-                class="text-typo btn-project btn-modal btn-white-background"
-                aria-label="En savoir plus sur les Escape game">
-                <span>En savoir plus</span>
-              </button>
               <a
                 class="text-typo btn-project btn-modal btn-white-background btn-play"
                 target="_blank"
                 href="https://templateescapegame.netlify.app/"
                 aria-label="Tester l'escape game">
-                <span>
+                <span class="btn-play-with-text">
+                  Tester le format
                   <svg
                     class="icon-play"
                     xmlns="http://www.w3.org/2000/svg"
@@ -234,19 +211,13 @@ import icoCompass from '/svg/ico/ico-compass.svg?raw';
               </ul>
             </div>
             <div class="card-info-container-text-center-btn">
-              <button
-                data-modal="modal-geocaching"
-                aria-haspopup="dialog"
-                class="text-typo btn-project btn-modal btn-white-background"
-                aria-label="En savoir plus sur le Géocaching">
-                <span>En savoir plus</span>
-              </button>
               <a
                 class="text-typo btn-project btn-modal btn-white-background btn-play"
                 target="_blank"
                 href="https://templategeocaching.netlify.app/"
                 aria-label="Tester le géocaching">
-                <span>
+                <span class="btn-play-with-text">
+                  Tester le format
                   <svg
                     class="icon-play"
                     xmlns="http://www.w3.org/2000/svg"
@@ -283,9 +254,5 @@ import icoCompass from '/svg/ico/ico-compass.svg?raw';
     <div class="large-spacing"></div>
   </div>
 
-  <Quiz />
-  <HistoireInteractive />
-  <EscapeGame />
-  <GeoCaching />
   <script src="/js/modal.js" defer></script>
 </BaseLayout>
