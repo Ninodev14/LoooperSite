@@ -11,8 +11,8 @@
       }
     });
   }, {
-    threshold: 0.01,
-    rootMargin: '0px 0px -50px 0px'
+    threshold: 0,
+    rootMargin: '0px 0px 300px 0px'
   });
 
   els.forEach((el) => observer.observe(el));
