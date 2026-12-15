@@ -1,8 +1,8 @@
 ---
 /**
  * src/pages/secteur/[secteur].astro
- * Génère /secteur/musees-patrimoine/, /secteur/serious-game-ecole/,
- * /secteur/jeu-entreprise-rse/, /secteur/jeu-interactif-tourisme/,
+ * Génère /secteur/musees-patrimoine/, /secteur/ecoles-education/,
+ * /secteur/entreprises-rse/, /secteur/tourisme-terrritoires/,
  * /secteur/jeu-interactif-zoo/ à partir de src/data/secteurs.ts.
  * Même gabarit que les pages « besoins » (ex. renforcer-cohesion.astro).
  */
@@ -157,7 +157,8 @@ const schemaJson = [
   <section class="container-width text-basical-container" data-reveal="up" data-reveal-delay="100">
     <article class="text-basical-container-text-long">
       <div>
-        <h2 class="h2 black white-border">{s.introTitre}</h2>
+        <h2 class="h2 black white-border"set:html={s.introTitre} />
+        
         <div class="small-medium-spacing"></div>
         <p set:html={s.intro} />
         {
@@ -207,7 +208,7 @@ const schemaJson = [
                 <h3 class={`h3 highlight-no-annim white-border-small black ${b.couleur}`}>
                   {b.titre}
                 </h3>
-                <p class="black">{b.texte}</p>
+                <p class="black" set:html={b.texte} />
               </div>
               <div class="card-info-container-text-center-btn">
                 <a href={b.lien.href} class="text-typo btn-project btn-white-background">
@@ -268,7 +269,7 @@ const schemaJson = [
         <div class="large-spacing" />
         <section class="container-width" data-reveal="up" data-reveal-delay="100">
           <h2 class="h2 black white-border">
-            Des exemples de projets qui pourrait vous intéresser
+            Des projets qui pourraient vous inspirer
           </h2>
           <div class="small-medium-spacing" />
           <div class="card-info-wrap card-info-wrap-left">
@@ -321,14 +322,14 @@ const schemaJson = [
         <div class="large-spacing" />
         <section class="container-width backgroundBrushType3">
           <div data-reveal="up" data-reveal-delay="100">
-            <h2 class="h2 black white-border">Iels sont entrés dans le jeu...</h2>
+            <h2 class="h2 black white-border">Ces personnes sont entrées dans le jeu...</h2>
             <div class="small-medium-spacing" />
             <div class="avis-container">
               {s.avis.map((a, i) => (
                 <div
                   class={`avis-block ${i % 2 === 0 ? 'card-info-container-orange avis-block-top' : 'card-info-container-purple avis-block-bot'}`}>
                   <div class="guillemet-avis" />
-                  <p class="black">{a.texte}</p>
+                  <p class="black" set:html={a.texte}/>
                   <p class="avis-name h3 black">{a.auteur}</p>
                 </div>
               ))}
@@ -351,7 +352,9 @@ const schemaJson = [
           return (
             <a href={`/secteur/${x.slug}/`} class={`secteur-card secteur-card-${couleur}`}>
               <h3 class={`h3 highlight-no-annim white-border-small black ${couleur}`}>{x.nav}</h3>
-              <p class="black secteur-card-texte">{x.introTitre}</p>
+        
+              <p class="black secteur-card-texte" set:html={x.introTitre} />
+              
               <span class="secteur-card-cta text-typo black">
                 <span>Découvrir</span>
                 <span class="arrow-container black-arrow">
@@ -396,7 +399,7 @@ const schemaJson = [
                       </div>
                       <h3 class="h3 black">{f.q}</h3>
                     </div>
-                    <p class="black">{f.a}</p>
+                    <p class="black" set:html={f.a} />
                   </article>
                 ))}
               </div>

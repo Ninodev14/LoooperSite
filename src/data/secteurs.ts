@@ -198,7 +198,7 @@ export const PROJETS: Record<ProjetId, Projet> = {
   },
   scratch: {
     titre: 'Atelier Scratch',
-    type: 'Atelier | Collège',
+    type: 'Atelier | Collège/Lycée',
     points: [
       '<b>Accompagnement</b> de collégiens pour la création d’un <b>serious game</b>',
       '<b>Apprendre et sensibiliser</b> sur <b>la protection</b> de la biodiversité marine',
@@ -254,7 +254,7 @@ export const secteurs: Secteur[] = [
       mots: ['jeux', 'interactifs'],
       apres: ' pour les musées',
     },
-    introTitre: 'Et si vos collections devenaient un terrain de jeu ?',
+    introTitre: 'Et si vos <b>collections</b> devenaient un terrain de jeu ?',
     intro:
       'Chaque collection est riche, mais pas toujours facile d’accès. Chez <b>Loooper!</b>, nous transformons <b>vos œuvres, vos récits et vos savoirs</b> en <b>expériences interactives</b> qui donnent envie d’observer, de chercher et de comprendre. Les visiteurs et visiteuses deviennent <b>acteurs de leur visite</b>. Chaque expérience est pensée <b>accessible, inclusive et éco-conçue</b>.',
     cta: 'Parler de mon musée',
@@ -264,7 +264,7 @@ export const secteurs: Secteur[] = [
       {
         titre: 'Valoriser vos collections',
         texte:
-          "Quiz, enquêtes, jeux de cartes, jeux de piste ou autres : le public regarde les œuvres avce plus d'intérêt et retient davantage.",
+          "Quiz, enquêtes, jeux de cartes, jeux de piste ou autres : le public regarde les œuvres avce <b>plus d'intérêt et retient davantage.</b>",
         couleur: 'orange',
         lien: { href: '/apprendre-ludique/', label: 'Apprendre avec le ludique' },
       },
@@ -309,7 +309,7 @@ export const secteurs: Secteur[] = [
     faq: [
       {
         q: 'Combien de temps faut-il pour créer un jeu pour un musée ?',
-        a: 'Cela dépend du format : un quiz interactif ne demande pas le même temps qu’un jeu de société ou qu’une application complète. Nos projets ont été réalisés en 2 à 11 semaines selon le format et le périmètre. Après un premier échange sur vos objectifs, votre public et votre calendrier, nous vous proposons un planning réaliste.',
+        a: 'Cela <b>dépend du format</b> : un quiz interactif ne demande pas le même temps qu’un jeu de société ou qu’une application complète. Nos projets ont été réalisés en 2 à 11 semaines selon le format et le périmètre. Après un premier échange sur vos objectifs, votre public et votre calendrier, nous vous proposons un planning réaliste.',
       },
       {
         q: 'Peut-on jouer dans un musée sans écran ?',
@@ -324,19 +324,19 @@ export const secteurs: Secteur[] = [
 
   /* ------------------------------------------------------------------ */
   {
-    slug: 'serious-game-ecole',
+    slug: 'ecoles-education',
     nav: 'Écoles et éducation',
-    title: 'Atelier serious game pour établissements scolaires, Bordeaux',
+    title: 'Ateliers, serious game et outils interactifs pour établissements scolaires',
     description:
-      'Et si vos élèves créaient leur propre jeu, avec nous à leurs côtés ? Ateliers de serious game et jeux pédagogiques sur mesure pour collèges, à Bordeaux.',
+      'Et si vos élèves apprenaient en s\'amusant ? Ateliers de serious game et jeux pédagogiques sur mesure pour établissements scolaires, à Bordeaux.',
     h1: {
-      avant: 'Loooper! c’est des ',
-      mots: ['ateliers', 'serious', 'game'],
+      avant: 'Loooper! c’est ',
+      mots: ['apprendre', 'avec', 'le','ludique'],
       apres: ' pour vos élèves',
     },
-    introTitre: 'Faire jouer vos élèves, ou mieux, leur faire créer leur jeu ?',
+    introTitre: 'Faire apprendre à vos élèves avec le ludique, ou mieux, leur faire créer leur propre jeu ?',
     intro:
-      'Les élèves retiennent mieux quand ils jouent, et encore mieux quand ils créent. Nous animons <b>des ateliers serious game</b> où ils conçoivent leur propre jeu, et nous fabriquons <b>des outils pédagogiques ludiques</b> à partir de vos contenus pour <b>accompagner vos séquences</b>. Chaque expérience est pensée <b>accessible, inclusive et éco-conçue</b>.',
+      'Les élèves retiennent mieux quand ils jouent, et encore mieux quand ils créent. Nous pouvoner <b>des ateliers serious game</b> où ils conçoivent leur propre jeu (vidéo ou physique). Nous pouvons également concevoir <b>des outils pédagogiques ludiques</b> à partir de vos contenus pour <b>accompagner vos séquences</b>. Chaque expérience est pensée <b>accessible, inclusive et éco-conçue</b>.',
     cta: 'Parler de ma classe',
     illustration: { img: '/svg/neonVertion/learn.svg', etoiles: 'Purple' },
     bandeau: 'Purple',
@@ -401,51 +401,52 @@ export const secteurs: Secteur[] = [
     faq: [
       {
         q: 'À quels niveaux s’adressent vos ateliers ?',
-        a: 'Nous avons accompagné des élèves de collège et des étudiants de l’enseignement supérieur. Le contenu, la durée et la difficulté s’adaptent au niveau et au programme de votre classe.',
+        a: 'Nous avons déjà accompagné des élèves de collège et lycée. Les ateliers puvent s\'adapter au contenu, à la durée et à la difficulté selon le niveau et le programme nécessaire.',
       },
       {
-        q: 'Faut-il du matériel ou des compétences techniques ?',
-        a: 'Aucune compétence en création de jeu n’est nécessaire côté équipe pédagogique. Nous définissons ensemble le matériel utile (salle, ordinateurs…) avant l’atelier.',
+        q: 'Faut-il du matériel ou des compétences techniques pour les ateliers ?',
+        a: 'Aucune compétence en création de jeu n’est nécessaire côté équipe pédagogique, les connaissances dans la thématique abordée sont appréciables. Nous définissons ensemble le matériel utile (salle, ordinateurs…) avant l’atelier.',
       },
       {
-        q: 'Peut-on relier l’atelier à un projet de classe ou de matière ?',
-        a: 'Oui. Nous partons de vos objectifs pédagogiques (matière, compétences, projet d’établissement) pour construire un atelier qui s’intègre dans votre progression.',
+        q: 'Peut-on créer un support pédagogique relier à un projet de classe ou de matière ?',
+        a: 'Oui. Nous partons de vos objectifs pédagogiques (matière, compétences, projet d’établissement) pour construire un outils interactof et ludique qui s’intègre à votre progression.',
       },
     ],
   },
 
   /* ------------------------------------------------------------------ */
   {
-    slug: 'jeu-entreprise-rse',
+    slug: 'entreprises-rse',
     nav: 'Entreprises et RSE',
-    title: 'Jeu de sensibilisation RSE pour entreprises',
+    title: 'Jeu de sensibilisation et outils de cohésion pour entreprises',
     description:
-      'Un livret RSE se lit une fois, un jeu se rejoue. Nous créons à Bordeaux des jeux sur mesure pour que vos équipes s’approprient vos enjeux RSE.',
+      'La RSE, les séminaires, la cohésion d’équipe, pourquoi ne pas tout faire en s\'amusant ?. Nous créons à Bordeaux des jeux sur mesure pour que vos équipes.',
     h1: {
       avant: 'Loooper! c’est des ',
-      mots: ['jeux', 'de', 'sensibilisation'],
-      apres: ' RSE pour vos équipes',
+      mots: ['ateliers','ludiques'],
+      apres: 'pour vos équipes',
     },
-    introTitre: 'Une démarche RSE que vos équipes vont vraiment s’approprier ?',
+    introTitre: 'Des ateliers ludiques qui créent du lien entre collaboratrices et collaborateurs ?Une démarche RSE que vos équipes vont vraiment s’approprier ?',
     intro:
-      'Un livret RSE se lit une fois. Un jeu se rejoue et se discute. Chez <b>Loooper!</b>, nous transformons <b>vos enjeux RSE</b> en <b>expériences collectives</b> qui font passer les messages et <b>créent du lien entre collaborateurs</b>. Chaque expérience est pensée <b>accessible, inclusive et éco-conçue</b>.',
+      'Un livret ne se lit qu\'une fois. Un jeu se discute et se rejoue. Chez <b>Loooper!</b>, nous transformons <b>vos enjeux </b> en <b>expériences collectives</b> qui font passer des messages et <b>créent du lien entre collègues</b>. Chaque expérience est pensée <b>accessible, inclusive et éco-conçue</b>.',
     cta: 'Parler de mon entreprise',
     illustration: { img: '/svg/neonVertion/team.svg', etoiles: 'Blue' },
     bandeau: 'Orange',
     besoins: [
-      {
-        titre: 'Sensibiliser aux enjeux RSE',
-        texte:
-          'Écologie, diversité, éthique, sécurité… un jeu de société ou un serious game rend ces sujets concrets et facilite l’échange entre collaborateurs.',
-        couleur: 'orange',
-        lien: { href: '/sensibiliser-reflechir/', label: 'Sensibiliser et faire réfléchir' },
-      },
+      
       {
         titre: 'Renforcer la cohésion d’équipe',
         texte:
           'Séminaires, journées d’intégration, temps forts internes : des formats coopératifs pour créer du lien entre les services.',
-        couleur: 'purple',
+        couleur: 'orange',
         lien: { href: '/renforcer-cohesion/', label: 'Renforcer la cohésion' },
+      },
+      {
+        titre: 'Sensibiliser à des enjeux',
+        texte:
+          'RSE, écologie, diversité, éthique, sécurité… un jeu de société ou un serious game rend ces sujets concrets et facilite l’échange dans une équipe.',
+        couleur: 'purple',
+        lien: { href: '/sensibiliser-reflechir/', label: 'Sensibiliser et faire réfléchir' },
       },
       {
         titre: 'Former et engager',
@@ -459,12 +460,12 @@ export const secteurs: Secteur[] = [
       {
         id: 'escape',
         texte:
-          'Faites coopérer vos équipes autour d’<b>un objectif commun</b> et travaillez <b>la communication</b> et <b>l’entraide</b> le temps d’un séminaire.',
+          'Faites coopérer vos équipes autour d’<b>un objectif commun</b> et travaillez <b>la communication</b> et <b>l’entraide</b> le temps d’un moment.',
       },
       {
         id: 'quiz',
         texte:
-          'Abordez les <b>enjeux RSE</b> sur le ton de <b>la compétition bienveillante</b> : on apprend, on débat, on retient.',
+          'Abordez des <b>enjeux</b> sur le ton de <b>la compétition bienveillante</b> : on apprend, on débat, on retient.',
       },
       {
         id: 'jeu-societe',
@@ -474,10 +475,7 @@ export const secteurs: Secteur[] = [
     ],
     projets: ['bikers', 'zemblanite', 'coop-cook'],
     faq: [
-      {
-        q: 'Avez-vous déjà réalisé un jeu de sensibilisation ?',
-        a: 'Oui. Bikers au grand cœur, un jeu de société sur le harcèlement, a été repris par l’association Bikers Contre le Harcèlement 33 pour ses événements et ses interventions. Save Seamulator sensibilise à la biodiversité marine. Nous appliquons la même démarche à vos enjeux RSE.',
-      },
+
       {
         q: 'Un jeu sur mesure, est-ce adapté à une petite entreprise ?',
         a: 'Oui. Nous adaptons le format (jeu de société, jeu numérique, atelier animé) à la taille de votre équipe et à votre budget.',
@@ -495,7 +493,7 @@ export const secteurs: Secteur[] = [
 
   /* ------------------------------------------------------------------ */
   {
-    slug: 'jeu-interactif-tourisme',
+    slug: 'tourisme-terrritoires',
     nav: 'Tourisme et territoires',
     title: 'Jeu de piste et parcours ludique touristique',
     description:
