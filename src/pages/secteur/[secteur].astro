@@ -2,8 +2,8 @@
 /**
  * src/pages/secteur/[secteur].astro
  * Génère /secteur/musees-patrimoine/, /secteur/ecoles-education/,
- * /secteur/entreprises-rse/, /secteur/tourisme-terrritoires/,
- * /secteur/jeu-interactif-zoo/ à partir de src/data/secteurs.ts.
+ * /secteur/entreprises-rse/, /secteur/tourisme-territoires/,
+ * /secteur/zoos-parcs-animaliers/ à partir de src/data/secteurs.ts.
  * Même gabarit que les pages « besoins » (ex. renforcer-cohesion.astro).
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -211,7 +211,7 @@ const schemaJson = [
                 <p class="black" set:html={b.texte} />
               </div>
               <div class="card-info-container-text-center-btn">
-                <a href={b.lien.href} class="text-typo btn-project btn-white-background">
+                <a href={`/besoins${b.lien.href}`} class="text-typo btn-project btn-white-background">
                   <span>{b.lien.label}</span>
                 </a>
               </div>
@@ -379,7 +379,7 @@ const schemaJson = [
   <div class="zoom-container-center">
     <div class={`zoom-container background-interogation background-interogation-${faqCouleur}`}>
       <section class="container-width">
-        <h2 class="h2 black">Des questions sur {s.nav.toLowerCase()} ?</h2>
+        <h2 class="h2 black">Des questions sur le secteur "{s.nav.toLowerCase()}" ?</h2>
         <div class="small-medium-spacing"></div>
         <div class="wrapper-faq-container-info">
           {
