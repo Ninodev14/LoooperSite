@@ -157,8 +157,8 @@ const schemaJson = [
   <section class="container-width text-basical-container" data-reveal="up" data-reveal-delay="100">
     <article class="text-basical-container-text-long">
       <div>
-        <h2 class="h2 black white-border"set:html={s.introTitre} />
-        
+        <h2 class="h2 noG black white-border" set:html={s.introTitre} />
+
         <div class="small-medium-spacing"></div>
         <p set:html={s.intro} />
         {
@@ -268,9 +268,7 @@ const schemaJson = [
         <div class="large-spacing" />
         <div class="large-spacing" />
         <section class="container-width" data-reveal="up" data-reveal-delay="100">
-          <h2 class="h2 black white-border">
-            Des projets qui pourraient vous inspirer
-          </h2>
+          <h2 class="h2 black white-border">Des projets qui pourraient vous inspirer</h2>
           <div class="small-medium-spacing" />
           <div class="card-info-wrap card-info-wrap-left">
             {projets.map((p, i) => {
@@ -329,7 +327,7 @@ const schemaJson = [
                 <div
                   class={`avis-block ${i % 2 === 0 ? 'card-info-container-orange avis-block-top' : 'card-info-container-purple avis-block-bot'}`}>
                   <div class="guillemet-avis" />
-                  <p class="black" set:html={a.texte}/>
+                  <p class="black" set:html={a.texte} />
                   <p class="avis-name h3 black">{a.auteur}</p>
                 </div>
               ))}
@@ -352,9 +350,9 @@ const schemaJson = [
           return (
             <a href={`/secteur/${x.slug}/`} class={`secteur-card secteur-card-${couleur}`}>
               <h3 class={`h3 highlight-no-annim white-border-small black ${couleur}`}>{x.nav}</h3>
-        
+
               <p class="black secteur-card-texte" set:html={x.introTitre} />
-              
+
               <span class="secteur-card-cta text-typo black">
                 <span>Découvrir</span>
                 <span class="arrow-container black-arrow">

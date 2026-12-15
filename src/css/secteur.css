@@ -254,3 +254,7 @@
     justify-content: center; 
   }
 }
+
+.noG b{
+  font-weight: 100;
+}
