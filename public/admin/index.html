@@ -125,7 +125,7 @@
 
       [class*='CollectionTopNewButton'],
       [class*='AppHeaderQuickNewButton'],
-      [class*='ToolbarContainer'] button:not([role='menuitem']) {
+      [class*='ToolbarContainer']:not([class*='ControlContainer'] *) button:not([role='menuitem']) {
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
@@ -152,7 +152,7 @@
       }
       [class*='CollectionTopNewButton']:hover,
       [class*='AppHeaderQuickNewButton']:hover,
-      [class*='ToolbarContainer'] button:not([role='menuitem']):hover {
+      [class*='ToolbarContainer']:not([class*='ControlContainer'] *) button:not([role='menuitem']):hover {
         transform: translateY(3px);
         box-shadow: 0 2px 0 0 var(--purple) !important;
       }
@@ -172,17 +172,17 @@
         color: #c0152f !important;
         box-shadow: 0 5px 0 0 var(--orange) !important;
       }
-      [class*='ToolbarContainer'] button svg,
+      [class*='ToolbarContainer']:not([class*='ControlContainer'] *) button svg,
       [class*='CollectionTopNewButton'] svg {
         flex-shrink: 0;
       }
 
-      [class*='ToolbarContainer'] {
+      [class*='ToolbarContainer']:not([class*='ControlContainer'] *) {
         background: var(--night) !important;
         border-bottom: 4px solid var(--purple) !important;
         align-items: center;
       }
-      [class*='ToolbarContainer'] > *,
+      [class*='ToolbarContainer']:not([class*='ControlContainer'] *) > *,
       [class*='ToolbarSectionBackLink'],
       [class*='ToolbarSectionMain'],
       [class*='ToolbarSectionMeta'] {
@@ -220,7 +220,6 @@
         color: #fff !important;
       }
 
-      /* Champs texte */
       [class*='ControlContainer'] input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='datetime-local']),
       [class*='ControlContainer'] textarea {
         border: 2px solid #000 !important;
@@ -279,7 +278,6 @@
         background: var(--soft) !important;
       }
 
-      /* Séparateur formulaire / aperçu */
       .Resizer.vertical {
         width: 6px !important;
         background: var(--night) !important;
@@ -332,6 +330,7 @@
             box.querySelectorAll('*').forEach(function (el) {
               if (seen.has(el)) return;
               seen.add(el);
+              if (el.closest('[class*="ToolbarContainer"]')) return;
               if (el.tagName === 'BUTTON' && el.textContent.trim()) {
                 el.dataset.lp = 'btn';
                 return;
