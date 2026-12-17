@@ -17,18 +17,20 @@ tags:
 draft: false
 blocks:
   - type: text_single
-    text: >-
-      Le soir de la **Bacchanight** au [Musée des Beaux-Arts de
+    text: "Le soir de la **Bacchanight** au [Musée des Beaux-Arts de
       Bordeaux](https://www.musba-bordeaux.fr/), dans la salle **Paysage et
       peinture animalière**, l'ambiance est en ébullition. Tout le monde veut
       savoir d'où vient ce petit badge « Paysage » ou « Animaux » porté par
       d'autres personnes présentes dans la salle. Au centre de la salle trône
-      **l'écran de score** :\
-
-      \
-
-      \
-       la situation est **désavantageuse** pour les animaux. Les membres de l'équipe se ruent vers le public pour le pousser à prendre part à la **bataille**. Une fois le QR code **scanné** et leur équipe **rejointe**, chaque personne se déplace de tableau en tableau. Chacun **l’observe**, **cherche** le sens, **scrute** les détails, **se renseigne** sur l'artiste, tout cela pour trouver **la réponse** qui fera **gagner** son équipe. Les œuvres d'habitude délaissées rougissent devant tant d'attention.
+      **l'écran de score** : la situation est **désavantageuse** pour les
+      animaux. Les membres de l'équipe se ruent vers le public pour le pousser à
+      prendre part à la **bataille**. Une fois le QR code **scanné** et leur
+      équipe **rejointe**, chaque personne se déplace de tableau en tableau.
+      Chacun **l’observe**, **cherche** le sens, **scrute** les détails, **se
+      renseigne** sur l'artiste, tout cela pour trouver **la réponse** qui fera
+      **gagner** son équipe. Les œuvres d'habitude délaissées rougissent devant
+      tant d'attention."
+    heading: Z
   - type: image_text
     imagePosition: droite
     imageLegend: ""
