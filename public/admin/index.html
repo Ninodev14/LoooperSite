@@ -199,7 +199,6 @@
         padding: 4px 10px 6px !important;
         background: #fff !important;
         color: var(--night) !important;
-        border: 2px solid #000 !important;
         border-bottom: 0 !important;
         border-radius: 8px 8px 0 0 !important;
         font-weight: 700 !important;
@@ -219,39 +218,17 @@
         box-shadow: none !important;
       }
 
-      [class*='ControlContainer']
-        input:not([type='checkbox']):not([type='radio']):not([type='file']):not(
-          [type='datetime-local']
-        ):not([id^='react-select']),
-      [class*='ControlContainer'] textarea {
-        border: 2px solid #000 !important;
-        border-radius: 0 10px 10px 10px !important;
-        background: #fff !important;
-      }
-      [class*='ControlContainer'] input:not([id^='react-select']):focus,
-      [class*='ControlContainer'] textarea:focus {
-        outline: none !important;
-        border-color: var(--purple) !important;
-        box-shadow: 4px 4px 0 var(--purple);
-      }
 
-      [data-lp='field'] {
-        border: 2px solid #000 !important;
-        background: #fff !important;
-      }
+
       [data-lp='field']:focus-within {
         border-color: var(--purple) !important;
         box-shadow: 4px 4px 0 var(--purple);
       }
 
       [class*='SortableListItem'] {
-        border: 2px solid #000;
-        border-radius: 12px;
-        box-shadow: 4px 4px 0 var(--soft);
+        border-radius: 20px;
       }
-      [class*='StyledListItemTopBar'] {
-        background: var(--soft) !important;
-      }
+
 
       .Resizer.vertical {
         width: 6px !important;
@@ -311,6 +288,9 @@
       .css-z43u28-StyledSplitPane-card-card-splitPane-splitPane {
         box-shadow: none !important;
         background-color: #180544 !important;
+      }
+      .css-1f9bsro-ControlHint-controlHint-controlHint {
+        color: #fff !important;
       }
 
     </style>
