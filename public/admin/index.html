@@ -11,7 +11,6 @@
 
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <style>
-      /* ---------- Polices (fichiers de public/fonts) ---------- */
       @font-face {
         font-family: 'Poppins';
         font-weight: 400;
@@ -162,8 +161,8 @@
       [class*='AppHeaderQuickNewButton'],
       [class*='PublishButton'],
       [class*='SaveButton'] {
-        background: var(--orange) !important;
-        color: var(--night) !important;
+        background: #fff !important;
+        color: #000 !important;
       }
       [class*='StatusButton'] {
         background: var(--soft) !important;
@@ -200,12 +199,17 @@
       [class*='ControlContainer'] {
         margin-top: 24px !important;
       }
+
       [class*='FieldLabel'] {
+        position: relative;
+        z-index: 2;
+        margin-bottom: -2px !important;
+        padding: 4px 10px 6px !important;
         background: #fff !important;
         color: var(--night) !important;
         border: 2px solid #000 !important;
         border-bottom: 0 !important;
-        border-radius: 10px 10px 0 0 !important;
+        border-radius: 8px 8px 0 0 !important;
         font-weight: 700 !important;
         transition:
           background-color 0.2s ease,
@@ -215,6 +219,8 @@
         background: var(--purple) !important;
         color: #fff !important;
       }
+
+      /* Champs texte */
       [class*='ControlContainer'] input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='datetime-local']),
       [class*='ControlContainer'] textarea {
         border: 2px solid #000 !important;
@@ -227,6 +233,43 @@
         border-color: var(--purple) !important;
         box-shadow: 4px 4px 0 var(--purple);
       }
+
+      [data-lp='field'] {
+        border: 2px solid #000 !important;
+        border-radius: 0 10px 10px 10px !important;
+        background: #fff !important;
+      }
+      [data-lp='field']:focus-within {
+        border-color: var(--purple) !important;
+        box-shadow: 4px 4px 0 var(--purple);
+      }
+
+      [data-lp='btn'] {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 0.4rem !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 8px 16px !important;
+        line-height: 1 !important;
+        font-size: 0.85rem !important;
+        font-weight: 700 !important;
+        text-transform: none !important;
+        color: var(--night) !important;
+        background: var(--soft) !important;
+        border: 2px solid #000 !important;
+        border-radius: 20px !important;
+        box-shadow: 0 3px 0 0 var(--purple) !important;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      [data-lp='btn']:hover {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 0 var(--purple) !important;
+      }
+
       [class*='SortableListItem'] {
         border: 2px solid #000;
         border-radius: 12px;
@@ -275,6 +318,43 @@
         },
         true,
       );
+    </script>
+
+    <script>
+      (function () {
+        var GREY = 'rgb(223, 223, 227)';
+        var seen = new WeakSet();
+        var queued = false;
+
+        function tag() {
+          queued = false;
+          document.querySelectorAll('[class*="ControlContainer"]').forEach(function (box) {
+            box.querySelectorAll('*').forEach(function (el) {
+              if (seen.has(el)) return;
+              seen.add(el);
+              if (el.tagName === 'BUTTON' && el.textContent.trim()) {
+                el.dataset.lp = 'btn';
+                return;
+              }
+              var s = getComputedStyle(el);
+              if (
+                s.borderTopStyle !== 'none' &&
+                parseFloat(s.borderTopWidth) > 0 &&
+                s.borderTopColor === GREY
+              ) {
+                el.dataset.lp = 'field';
+              }
+            });
+          });
+        }
+
+        new MutationObserver(function () {
+          if (!queued) {
+            queued = true;
+            requestAnimationFrame(tag);
+          }
+        }).observe(document.body, { childList: true, subtree: true });
+      })();
     </script>
 
     <script src="https://unpkg.com/decap-cms@3.6.3/dist/decap-cms.js"></script>
