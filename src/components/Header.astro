@@ -387,13 +387,15 @@ const activeClassBlue = 'highlight blue black white-border-small';
   <nav>
     <div id="menu-tel">
       <div class="menu-tel-nav">
-        <a href="/" class:list={['h3', isHome && 'highlight purple black white-border-small']}>
+        <a
+          href="/"
+          class:list={['h3', isHome && 'highlight-no-annim purple black white-border-small']}>
           <img class="img-logo" src="/svg/header/accueil.svg" alt="" />
           Accueil
         </a>
         <a
           href="/formats/"
-          class:list={['h3', isFormats && 'highlight blue black white-border-small']}>
+          class:list={['h3', isFormats && 'highlight-no-annim blue black white-border-small']}>
           <img class="img-logo" src="/svg/header/format.svg" alt="" />
           Nos formats
         </a>
@@ -401,7 +403,10 @@ const activeClassBlue = 'highlight blue black white-border-small';
         <div class="btn-slide-container">
           <a
             href="/secteur/"
-            class:list={['h3', isVotreSecteur && 'highlight purple black white-border-small']}>
+            class:list={[
+              'h3',
+              isVotreSecteur && 'highlight-no-annim purple black white-border-small',
+            ]}>
             <img class="img-logo" src="/svg/header/secteur.svg" alt="" />
             Votre secteur
           </a>
@@ -413,7 +418,7 @@ const activeClassBlue = 'highlight blue black white-border-small';
         <div class="btn-slide-container">
           <a
             href="/besoins/"
-            class:list={['h3', isBesoins && 'highlight orange black white-border-small']}>
+            class:list={['h3', isBesoins && 'highlight-no-annim orange black white-border-small']}>
             <img class="img-logo" src="/svg/header/besoin.svg" alt="" />
             Vos besoins
           </a>
@@ -424,19 +429,19 @@ const activeClassBlue = 'highlight blue black white-border-small';
 
         <a
           href="/equipe/"
-          class:list={['h3', isEquipe && 'highlight purple black white-border-small']}>
+          class:list={['h3', isEquipe && 'highlight-no-annim purple black white-border-small']}>
           <img class="img-logo" src="/svg/header/equipe.svg" alt="" />
           Notre équipe
         </a>
         <a
           href="/projets/"
-          class:list={['h3', isProjets && 'highlight blue black white-border-small']}>
+          class:list={['h3', isProjets && 'highlight-no-annim blue black white-border-small']}>
           <img class="img-logo" src="/svg/header/projet.svg" alt="" />
           Nos projets
         </a>
         <a
           href="/ressources/"
-          class:list={['h3', isRessources && 'highlight orange black white-border-small']}>
+          class:list={['h3', isRessources && 'highlight-no-annim orange black white-border-small']}>
           <img class="img-logo" src="/svg/header/ressource.svg" alt="" />
           Nos ressources
         </a>
@@ -475,7 +480,10 @@ const activeClassBlue = 'highlight blue black white-border-small';
             href="/secteur/tourisme-territoires/">Tourisme et territoires</a
           >
           <a
-            class:list={['h3', currentPath === '/secteur/zoos-parcs-animaliers/' && 'link-underline']}
+            class:list={[
+              'h3',
+              currentPath === '/secteur/zoos-parcs-animaliers/' && 'link-underline',
+            ]}
             href="/secteur/zoos-parcs-animaliers/">Zoos et parcs animaliers</a
           >
           <div class="null-object"></div>

@@ -15,12 +15,14 @@ collections:
     fields:
       - { label: "Titre", name: "title", widget: "string" }
       - { label: "Description", name: "description", widget: "text" }
+      - { label: "Méta-description (SEO)", name: "metaDescription", widget: "text", required: false, hint: "Texte affiché sur Google et au partage. Vide = la description." }
       - label: "Date de publication"
         name: "date"
         widget: "datetime"
         format: "YYYY-MM-DDTHH:mm:ssZ"
         hint: "L'article sera visible à partir de cette date. Pour publier tout de suite, laisse la date du jour."
       - { label: "Image de couverture", name: "image", widget: "image", required: false }
+      - { label: "Texte alternatif de l'image de couverture", name: "imageAlt", widget: "string", required: false, hint: "Décrit l'image pour les lecteurs d'écran et le référencement." }
       - { label: "Légende de l'image de couverture", name: "imageLegend", widget: "string", required: false }
       - label: "Tags"
         name: "tags"
@@ -61,6 +63,7 @@ collections:
             fields:
               - { label: "Titre du bloc", name: "heading", widget: "string", required: false }
               - { label: "Image", name: "image", widget: "image" }
+              - { label: "Texte alternatif de l'image", name: "imageAlt", widget: "string", required: false, hint: "Décrit l'image pour les lecteurs d'écran et le référencement." }
               - { label: "Légende de l'image", name: "imageLegend", widget: "string", required: false }
               - { label: "Texte", name: "text", widget: "markdown" }
               - label: "Position de l'image"
@@ -83,6 +86,7 @@ collections:
             fields:
               - { label: "Titre du bloc", name: "heading", widget: "string", required: false }
               - { label: "Image", name: "image", widget: "image" }
+              - { label: "Texte alternatif de l'image", name: "imageAlt", widget: "string", required: false, hint: "Décrit l'image pour les lecteurs d'écran et le référencement." }
               - { label: "Légende de l'image", name: "imageLegend", widget: "string", required: false }
               - { label: "Texte", name: "text", widget: "markdown" }
 
@@ -115,8 +119,10 @@ collections:
             fields:
               - { label: "Titre du bloc", name: "heading", widget: "string", required: false }
               - { label: "Image 1", name: "image1", widget: "image" }
+              - { label: "Texte alternatif de l'image 1", name: "image1Alt", widget: "string", required: false, hint: "Décrit l'image pour les lecteurs d'écran et le référencement." }
               - { label: "Légende de l'image 1", name: "image1Legend", widget: "string", required: false }
               - { label: "Image 2", name: "image2", widget: "image" }
+              - { label: "Texte alternatif de l'image 2", name: "image2Alt", widget: "string", required: false, hint: "Décrit l'image pour les lecteurs d'écran et le référencement." }
               - { label: "Légende de l'image 2", name: "image2Legend", widget: "string", required: false }
 
           - label: "Bloc 8 — Titre + texte + bouton contact"

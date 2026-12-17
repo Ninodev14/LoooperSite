@@ -259,3 +259,27 @@
 .share-toast.is-visible {
   opacity: 1;
 }
+
+.faq-article-container .faq-container-info a {
+  color: #bb6ef6;
+  font-weight: bold;
+  text-decoration: underline;
+  text-decoration-color: #bb6ef6;
+}
+
+/* Icône lien externe */
+.container-article-content .external-link img.external-icon,
+.faq-article-container .external-link img.external-icon {
+  display: inline-block;
+  margin: 0 0 0 0.3rem;
+}
+
+/* Légendes visibles sur les blocs image + texte */
+.block-image-text-inner .block-image-text-image {
+  height: auto;
+  overflow: visible;
+}
+
+.block-image-text-inner img {
+  height: auto;
+}

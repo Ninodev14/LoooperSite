@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { marked } from 'marked';
+import { Marked } from 'marked';
 import { getPublishedRessources } from '../../utils/ressources';
 
 export async function getStaticPaths() {
@@ -38,16 +38,32 @@ const { article, tagColor, tagColorClass, relatedArticles } = Astro.props;
 const { title, description, image, imageLegend, tags, blocks } = article.data;
 
 const shareMessage = `Je viens de lire ${title} chez Loooper, ça peut t'intéresser :`;
-
 const SITE = 'https://loooper.fr';
-
 const canonicalUrl = `${SITE}/ressources/${article.id}`;
-
+const metaDescription = article.data.metaDescription || description;
 const ogImage = image
   ? image.startsWith('http')
     ? image
     : `${SITE}${image.startsWith('/') ? '' : '/'}${image}`
   : `${SITE}/img/ico/RESSOURCES.png`;
+
+const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
+const isExternal = (href: string) => {
+  const url = new URL(href, SITE);
+  return url.protocol.startsWith('http') && url.hostname.replace(/^www\./, '') !== 'loooper.fr';
+};
+
+const markdown = new Marked({
+  renderer: {
+    link({ href, title, tokens }) {
+      const text = this.parser.parseInline(tokens);
+      const titleAttr = title ? ` title="${escapeAttr(title)}"` : '';
+      if (!isExternal(href)) return `<a href="${escapeAttr(href)}"${titleAttr}>${text}</a>`;
+      return `<a class="external-link" href="${escapeAttr(href)}"${titleAttr} target="_blank" rel="noopener noreferrer">${text}<img src="/svg/externePurple.svg" alt="Lien externe" class="external-icon" /></a>`;
+    },
+  },
+});
 
 const FAQ_ARROW_COLORS = ['orange', 'purple', 'blue'];
 
@@ -57,7 +73,7 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
 
 <BaseLayout
   title={title}
-  description={description}
+  description={metaDescription}
   ogImage={ogImage}
   ogUrl={canonicalUrl}
   currentPage="ressource">
@@ -93,7 +109,7 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
         </div>
         <div class="small-spacing"></div>
         <figure class="home-article-image" style={`--tag-color: ${tagColor};`}>
-          {image && <img src={image} alt={imageLegend || title} />}
+          {image && <img src={image} alt={article.data.imageAlt || imageLegend || title} />}
         </figure>
         {
           imageLegend && (
@@ -120,7 +136,7 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
               return (
                 <section class="block block-text-single">
                   {block.heading && <h2 class="h2 white-border black">{block.heading}</h2>}
-                  <div set:html={marked.parse(block.text)} />
+                  <div set:html={markdown.parse(block.text)} />
                   <div class="small-medium-spacing" />
                 </section>
               );
@@ -131,14 +147,17 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
                   {block.heading && <h2 class="h2 white-border black">{block.heading}</h2>}
                   <div class="block-image-text-inner">
                     <figure class="block-image-text-image">
-                      <img src={block.image} alt={block.imageLegend || block.heading || ''} />
+                      <img
+                        src={block.image}
+                        alt={block.imageAlt || block.imageLegend || block.heading || ''}
+                      />
                       {block.imageLegend && (
                         <figcaption class="image-legend text-typo i">
                           {block.imageLegend}
                         </figcaption>
                       )}
                     </figure>
-                    <div class="block-image-text-content" set:html={marked.parse(block.text)} />
+                    <div class="block-image-text-content" set:html={markdown.parse(block.text)} />
                   </div>
                   <div class="small-medium-spacing" />
                 </section>
@@ -149,8 +168,8 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
                 <section class="block block-two-columns">
                   {block.heading && <h2 class="h2 white-border black">{block.heading}</h2>}
                   <div class="columns-grid columns-2">
-                    <div set:html={marked.parse(block.column1)} />
-                    <div set:html={marked.parse(block.column2)} />
+                    <div set:html={markdown.parse(block.column1)} />
+                    <div set:html={markdown.parse(block.column2)} />
                   </div>
                   <div class="small-medium-spacing" />
                 </section>
@@ -161,12 +180,15 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
                 <section class="block block-full-image">
                   {block.heading && <h2 class="h2 white-border black">{block.heading}</h2>}
                   <figure>
-                    <img src={block.image} alt={block.imageLegend || block.heading || ''} />
+                    <img
+                      src={block.image}
+                      alt={block.imageAlt || block.imageLegend || block.heading || ''}
+                    />
                     {block.imageLegend && (
                       <figcaption class="image-legend text-typo i">{block.imageLegend}</figcaption>
                     )}
                   </figure>
-                  <div set:html={marked.parse(block.text)} />
+                  <div set:html={markdown.parse(block.text)} />
                   <div class="small-medium-spacing" />
                 </section>
               );
@@ -176,9 +198,9 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
                 <section class="block block-three-columns">
                   {block.heading && <h2 class="h2 white-border black">{block.heading}</h2>}
                   <div class="columns-grid columns-3">
-                    <div set:html={marked.parse(block.column1)} />
-                    <div set:html={marked.parse(block.column2)} />
-                    <div set:html={marked.parse(block.column3)} />
+                    <div set:html={markdown.parse(block.column1)} />
+                    <div set:html={markdown.parse(block.column2)} />
+                    <div set:html={markdown.parse(block.column3)} />
                   </div>
                   <div class="small-medium-spacing" />
                 </section>
@@ -190,7 +212,10 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
                   {block.heading && <h2 class="h2 white-border black">{block.heading}</h2>}
                   <div class="two-images-grid">
                     <figure>
-                      <img src={block.image1} alt={block.image1Legend || block.heading || ''} />
+                      <img
+                        src={block.image1}
+                        alt={block.image1Alt || block.image1Legend || block.heading || ''}
+                      />
                       {block.image1Legend && (
                         <figcaption class="image-legend text-typo i">
                           {block.image1Legend}
@@ -198,7 +223,10 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
                       )}
                     </figure>
                     <figure>
-                      <img src={block.image2} alt={block.image2Legend || block.heading || ''} />
+                      <img
+                        src={block.image2}
+                        alt={block.image2Alt || block.image2Legend || block.heading || ''}
+                      />
                       {block.image2Legend && (
                         <figcaption class="image-legend text-typo i">
                           {block.image2Legend}
@@ -214,7 +242,7 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
               return (
                 <section class="block block-text-button">
                   {block.heading && <h2 class="h2 white-border black">{block.heading}</h2>}
-                  <div set:html={marked.parse(block.text)} />
+                  <div set:html={markdown.parse(block.text)} />
                   <div class="block-text-button-wrapper">
                     <a href="#contactForm" class="text-typo btn-project">
                       <span>{block.buttonLabel || "J'ai un projet !"}</span>
@@ -267,39 +295,25 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
           </button>
 
           <ul class="share-menu" id="share-menu" hidden>
-            <li>
-              <a
-                class="text-typo link-underline-fill"
-                data-network="linkedin"
-                target="_blank"
-                rel="noopener noreferrer">LinkedIn</a
-              >
-            </li>
-            <li>
-              <a
-                class="text-typo link-underline-fill"
-                data-network="facebook"
-                target="_blank"
-                rel="noopener noreferrer">Facebook</a
-              >
-            </li>
-            <li>
-              <a
-                class="text-typo link-underline-fill"
-                data-network="x"
-                target="_blank"
-                rel="noopener noreferrer">X (Twitter)</a
-              >
-            </li>
-            <li>
-              <a
-                class="text-typo link-underline-fill"
-                data-network="whatsapp"
-                target="_blank"
-                rel="noopener noreferrer">WhatsApp</a
-              >
-            </li>
-            <li><a class="text-typo link-underline-fill" data-network="email">E-mail</a></li>
+            {
+              [
+                ['linkedin', 'LinkedIn'],
+                ['facebook', 'Facebook'],
+                ['x', 'X (Twitter)'],
+                ['whatsapp', 'WhatsApp'],
+                ['email', 'E-mail'],
+              ].map(([network, label]) => (
+                <li>
+                  <a
+                    class="text-typo link-underline-fill"
+                    data-network={network}
+                    target={network === 'email' ? undefined : '_blank'}
+                    rel="noopener noreferrer">
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
             <li>
               <button class="text-typo link-underline-fill" type="button" data-copy
                 >Copier le lien</button
@@ -342,7 +356,7 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
                           </div>
                           <h3 class="h3 black">{item.question}</h3>
                         </div>
-                        <div class="black" set:html={marked.parse(item.answer)} />
+                        <div class="black" set:html={markdown.parse(item.answer)} />
                       </article>
                     </div>
                   );
@@ -365,7 +379,10 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
               <li class="card-info-container-ressource-li is-visible">
                 <article class="card-info-container card-info-container-ressource">
                   <a href={`/ressources/${related.id}`}>
-                    <img src={related.data.image} alt={related.data.title} />
+                    <img
+                      src={related.data.image}
+                      alt={related.data.imageAlt || related.data.title}
+                    />
                   </a>
                   <div class="card-info-container-text">
                     <div class="card-info-container-text-alignement">
