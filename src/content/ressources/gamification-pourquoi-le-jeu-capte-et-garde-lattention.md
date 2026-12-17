@@ -30,7 +30,7 @@ blocks:
       renseigne** sur l'artiste, tout cela pour trouver **la réponse** qui fera
       **gagner** son équipe. Les œuvres d'habitude délaissées rougissent devant
       tant d'attention."
-    heading: SASA
+    heading: ""
   - type: image_text
     imagePosition: droite
     imageLegend: ""
