@@ -15,7 +15,9 @@
         background: #f3f0fb !important;
       }
 
-      [class$='-AppHeader'] {
+      /* Barre du haut */
+      [class$='-AppHeader'],
+      [class*='-AppHeader '] {
         background: #180544 !important;
         border-bottom: 4px solid #bb6ef6;
       }
@@ -31,8 +33,11 @@
         color: #313d3e !important;
       }
 
+      /* Sidebar et cartes de la liste */
       [class$='-SidebarContainer'],
-      [class$='-ListCard'] {
+      [class*='-SidebarContainer '],
+      [class$='-ListCard'],
+      [class*='-ListCard '] {
         border: 3px solid #000;
         border-radius: 18px !important;
         box-shadow: 6px 6px 0 #bb6ef6 !important;
@@ -44,6 +49,7 @@
         border-radius: 0 !important;
       }
 
+      /* Formulaire */
       [class*='ControlPaneContainer'] {
         background: #f3f0fb;
       }
