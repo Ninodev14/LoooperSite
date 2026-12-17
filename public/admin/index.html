@@ -1,57 +1,32 @@
 <!doctype html>
 <html lang="fr">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
 
     <title>Admin — Loooper!</title>
-    <meta name="description" content="Votre description ici" />
-
-    <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-
     <meta property="og:title" content="Loooper! — Admin" />
 
-
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-</head>
+  </head>
 
-
-<body>
-
-
-
-
-
-
-
-
-
-    <!-- Gère la redirection après clic sur le lien d'invitation/reset envoyé par email -->
+  <body>
     <script>
-        if (window.netlifyIdentity) {
-            window.netlifyIdentity.on("init", user => {
-                if (!user) {
-                    window.netlifyIdentity.on("login", () => {
-                        document.location.href = "/admin/";
-                    });
-                }
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.on('init', (user) => {
+          if (!user) {
+            window.netlifyIdentity.on('login', () => {
+              document.location.href = '/admin/';
             });
-        }
+          }
+        });
+      }
     </script>
 
-
-
-
-
-
-
-
-
-
-
     <script src="https://unpkg.com/decap-cms@3.6.3/dist/decap-cms.js"></script>
-</body>
-
+    <script src="https://cdn.jsdelivr.net/npm/marked@18.0.10/lib/marked.umd.js"></script>
+    <script src="/admin/preview.js"></script>
+  </body>
 </html>
