@@ -10,9 +10,30 @@
     <meta property="og:title" content="Loooper! — Admin" />
 
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <style>
+      body { background: #f3f0fb !important; }
+      [class*='AppHeader'] { background: #180544 !important; border-bottom: 4px solid #bb6ef6; }
+      [class*='AppHeader'] a, [class*='AppHeader'] button { color: #fff !important; }
+      [class*='AppHeader'] [role='menu'] * { color: #313d3e !important; }
+      [class*='SidebarContainer'], [class*='ListCard'] {
+        border: 3px solid #000;
+        border-radius: 18px !important;
+        box-shadow: 6px 6px 0 #bb6ef6 !important;
+      }
+      [class*='ControlPaneContainer'] { background: #f3f0fb; }
+      [class*='ControlContainer'] { margin-top: 24px !important; }
+      [class*='FieldLabel'] { border-radius: 8px 8px 0 0 !important; }
+      [class*='SortableListItem'] {
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(24, 5, 68, 0.12);
+      }
+      [class*='StyledListItemTopBar'] { background: #e9dcfd !important; }
+      input:focus, textarea:focus { outline: 2px solid #bb6ef6; }
+    </style>
   </head>
 
   <body>
+    <!-- Gère la redirection après clic sur le lien d'invitation/reset envoyé par email -->
     <script>
       if (window.netlifyIdentity) {
         window.netlifyIdentity.on('init', (user) => {
@@ -23,6 +44,21 @@
           }
         });
       }
+    </script>
+
+    <!-- Empêche l'éditeur de remonter en haut quand on colle -->
+    <script>
+      document.addEventListener(
+        'paste',
+        (event) => {
+          const saved = [];
+          for (let el = event.target; el; el = el.parentElement) saved.push([el, el.scrollTop]);
+          const restore = () => saved.forEach(([el, top]) => (el.scrollTop = top));
+          requestAnimationFrame(restore);
+          [50, 150].forEach((delay) => setTimeout(restore, delay));
+        },
+        true,
+      );
     </script>
 
     <script src="https://unpkg.com/decap-cms@3.6.3/dist/decap-cms.js"></script>

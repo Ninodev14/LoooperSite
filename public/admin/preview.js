@@ -24,7 +24,9 @@
   };
 
   const md = new marked.Marked({
+    breaks: true,
     renderer: {
+      space: ({ raw }) => '<br />'.repeat(Math.max(0, raw.split('\n').length - 3)),
       link({ href, tokens }) {
         const text = this.parser.parseInline(tokens);
         if (!isExternal(href)) return `<a href="${esc(href)}">${text}</a>`;

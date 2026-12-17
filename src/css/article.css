@@ -293,3 +293,8 @@
     width: 94vw;
   }
 }
+
+.container-article-content p,
+.faq-article-container .faq-container-info.active p {
+  margin-bottom: 1em;
+}
