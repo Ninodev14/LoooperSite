@@ -20,8 +20,8 @@
 
 .block-image-text-inner {
   display: grid;
-  grid-template-columns: 39% 59%;
-  gap: 2%;
+  grid-template-columns: 42% 52%;
+  gap: 6%;
   min-width: 0;
   align-items: center;
 }
@@ -267,14 +267,12 @@
   text-decoration-color: #bb6ef6;
 }
 
-/* Icône lien externe */
 .container-article-content .external-link img.external-icon,
 .faq-article-container .external-link img.external-icon {
   display: inline-block;
   margin: 0 0 0 0.3rem;
 }
 
-/* Légendes visibles sur les blocs image + texte */
 .block-image-text-inner .block-image-text-image {
   height: auto;
   overflow: visible;
@@ -282,4 +280,16 @@
 
 .block-image-text-inner img {
   height: auto;
+}
+
+.container-article-width {
+  margin-left: 10vw;
+  width: 80vw;
+}
+
+@media screen and (max-width: 960px) {
+  .container-article-width {
+    margin-left: 3vw;
+    width: 94vw;
+  }
 }
