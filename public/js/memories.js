@@ -2,7 +2,7 @@
   const INFOS = {
     "/svg/guyMemories.svg": {
       title: "Formats hybrides",
-      text: "Numériques, physiques ou phygitaux, nos formats s’adaptent à vos usages. Conscients des enjeux liés aux écrans, nous veillons à proposer nos expériences sur le support le plus adapté aux besoins de chacun.",
+      text: "Numériques, physiques ou phygitaux, nos formats s’adaptent à vos usages. Conscient des enjeux liés aux écrans, nous veillons à proposer nos expériences sur le support le plus adapté aux besoins de chaque personne.",
       image: "/svg/guyMemories.svg",
       court: "une manette de jeu vidéo et des cartes à jouer",
       alt: "Une manette de jeu vidéo devant des cartes à jouer",
@@ -16,7 +16,7 @@
     },
     "/svg/targetMemories.svg": {
       title: "Créations sur mesure",
-      text: "De l’idée à la mise en œuvre, nous vous accompagnons pour imaginer et réaliser des formats ludiques qui vous ressemblent afin donner vie à une expérience unique alignée avec vos attentes.",
+      text: "De l’idée à la mise en œuvre, nous vous accompagnons pour imaginer et réaliser des formats ludiques qui vous ressemblent afin de donner vie à une expérience unique alignée avec vos attentes.",
       image: "/svg/targetMemories.svg",
       court: "un engrenage avec une clé à molette au centre",
       alt: "Un engrenage avec une clé à molette au centre",

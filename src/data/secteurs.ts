@@ -50,7 +50,7 @@ export const FORMATS: Record<FormatId, Format> = {
     modal: 'modal-quiz',
     aria: 'En savoir plus sur le quiz',
     texte:
-      'Testez vos <b>connaissances</b>, enrichissez-les avec de <b>nouveaux savoirs</b> et stimulez la <b>compétition bienveillante</b> entre participantes et participants.',
+      'Testez vos <b>connaissances</b>, enrichissez-les avec de <b>nouveaux savoirs</b> et stimulez la <b>compétition bienveillante</b> au sein du groupe.',
   },
   geocaching: {
     titre: 'Géocaching',
@@ -64,7 +64,7 @@ export const FORMATS: Record<FormatId, Format> = {
   'jeu-societe': {
     titre: 'Jeu de société',
     img: '/img/long-card/biker.jpg',
-    alt: 'Personnes jouant au jeu de société Bikers au Grand cœur',
+    alt: 'Personnes jouant au jeu de société Bikers au Grand Cœur',
     modal: 'modal-jeu-societe',
     aria: 'En savoir plus sur le jeu de société',
     texte:
@@ -132,7 +132,7 @@ export const PROJETS: Record<ProjetId, Projet> = {
   },
   zizanie: {
     titre: 'La Zizanie',
-    type: 'Expérience interactive | MUSBA',
+    type: 'Expérience interactive | MusBA',
     points: [
       '<b>L’expérience interactive</b> où s’affrontent paysages et animaux',
       'Défendre <b>son équipe</b> à travers des questions sur <b>les tableaux</b> qui nous entourent',
@@ -142,14 +142,14 @@ export const PROJETS: Record<ProjetId, Projet> = {
     modal: 'modal-zizanie',
   },
   bikers: {
-    titre: 'Bikers au Grand cœur',
+    titre: 'Bikers au Grand Cœur',
     type: 'Jeu de société | Association',
     points: [
-      '<b>Le jeu de société</b> pour permettre à toutes et à tous de parler <b>du harcèlement</b>',
+      '<b>Le jeu de société</b> pour entamer la discussion sur <b>le harcèlement</b>',
       'À imprimer, découper, mettre en place et jouer <b>chez soi</b>',
     ],
     img: '/img/card/biker.jpg',
-    alt: 'Image du jeu de société Bikers au Grand cœur',
+    alt: 'Image du jeu de société Bikers au Grand Cœur',
     modal: 'modal-bikers',
   },
   'coop-cook': {
@@ -165,10 +165,10 @@ export const PROJETS: Record<ProjetId, Projet> = {
   },
   'cartes-cartels': {
     titre: 'Cartes & Cartels',
-    type: 'Quiz | MUSBA',
+    type: 'Quiz | MusBA',
     points: [
-      '<b>Le quiz</b> pour se défier entre amis',
-      'Tout savoir sur <b>les cartels des œuvres</b> du MUSBA',
+      '<b>Le quiz</b> pour se défier entre proches',
+      'Tout savoir sur <b>les cartels des œuvres</b> du MusBA',
     ],
     img: '/img/card/cartesCartels.jpg',
     alt: 'Image du quiz Cartes & Cartels',
@@ -200,7 +200,7 @@ export const PROJETS: Record<ProjetId, Projet> = {
     titre: 'Atelier Scratch',
     type: 'Atelier | Collège/Lycée',
     points: [
-      '<b>Accompagnement</b> de collégiennes et collégiens pour la création d’un <b>serious game</b>',
+      '<b>Accompagnement</b> d\'élèves de collège pour la création d’un <b>serious game</b>',
       '<b>Apprendre et sensibiliser</b> sur <b>la protection</b> de la biodiversité marine',
     ],
     img: '/img/card/scratch.jpg',
@@ -255,7 +255,7 @@ export const secteurs: Secteur[] = [
     },
     introTitre: 'Et si vos <b>collections</b> devenaient un terrain de jeu&nbsp;?',
     intro:
-      'Chaque collection est riche, mais pas toujours facile d’accès. Chez <b>Loooper!</b>, nous transformons <b>vos œuvres, vos récits et vos savoirs</b> en <b>expériences interactives</b> qui donnent envie d’observer, de chercher et de comprendre. Les visiteuses et visiteurs deviennent <b>actrices et acteurs de leur visite</b>. Chaque expérience est pensée <b>accessible, inclusive et éco-conçue</b>.',
+      'Chaque collection est riche, mais pas toujours facile d’accès. Chez <b>Loooper!</b>, nous transformons <b>vos œuvres, vos récits et vos savoirs</b> en <b>expériences interactives</b> qui donnent envie d’observer, de chercher et de comprendre. Le public devient <b>partie prenante de sa visite</b>. Chaque expérience est pensée <b>accessible, inclusive et éco-conçue</b>.',
     cta: 'Parler de mon musée',
     illustration: { img: '/svg/neonVertion/art.svg', etoiles: 'Blue' },
     bandeau: 'Blue',
@@ -270,7 +270,7 @@ export const secteurs: Secteur[] = [
       {
         titre: 'Accueillir tous les publics',
         texte:
-          'Familles, groupes scolaires, adultes ou plus jeunes&nbsp;: nous adaptons <b>les niveaux, les formats et l’accessibilité</b> (contrastes, lecture, sons) pour que chacune et chacun trouve sa place durant la visite.',
+          'Familles, groupes scolaires, adultes ou plus jeunes&nbsp;: nous adaptons <b>les niveaux, les formats et l’accessibilité</b> (contrastes, lecture, sons) pour que chaque personne trouve sa place durant la visite.',
         couleur: 'purple',
         lien: { href: '/accueillir-tous-publics/', label: 'Accueillir tous les publics' },
       },
@@ -316,7 +316,7 @@ export const secteurs: Secteur[] = [
       },
       {
         q: 'Travaillez-vous avec les petites structures culturelles ?',
-        a: 'Oui. Nous avons travaillé avec le MUSBA et des associations. Chaque proposition est <b>adaptée à vos moyens</b> : présentez-nous votre projet et nous construisons une réponse sur mesure.',
+        a: 'Oui. Nous avons travaillé avec le MusBA et des associations. Chaque proposition est <b>adaptée à vos moyens</b> : présentez-nous votre projet et nous construisons une réponse sur mesure.',
       },
     ],
   },
@@ -377,7 +377,7 @@ export const secteurs: Secteur[] = [
       {
         id: 'jeu-video',
         texte:
-          'Faites <b>jouer ou créer</b> un jeu vidéo à vos élèves&nbsp;: ils expérimentent, testent et comprennent <b>les enjeux d’un sujet</b>.',
+          'Faites <b>jouer ou créer</b> un jeu vidéo à vos élèves, leur permettant d’expérimenter, de tester et de comprendre <b>les enjeux d’un sujet</b>.',
       },
     ],
     projets: ['scratch', 'save-seamulator', 'bikers'],
@@ -396,7 +396,7 @@ export const secteurs: Secteur[] = [
       {
         texte:
           '[…] Leur projet est très bien structuré, tout comme leurs séances. Ils sont à l’aise devant les élèves et se rendent disponibles à tout moment. Leurs ateliers jeux vidéo ont été une vraie chance pour les élèves qui ont adoré ce projet.',
-        auteur: 'Léa Roger, enseignante de SVT au collège Pablo Néruda',
+        auteur: 'Léa Roger, enseignante de SVT au collège Pablo Neruda',
       },
     ],
     faq: [
@@ -513,7 +513,7 @@ export const secteurs: Secteur[] = [
       {
         titre: 'Faire découvrir autrement',
         texte:
-          'Jeu de piste, quiz ou jeu numérique&nbsp;: les visiteuses et visiteurs explorent et apprennent <b>à leur rythme</b>, en solo, en famille ou entre amis.',
+          'Jeu de piste, quiz ou jeu numérique&nbsp;: le public explore et apprend <b>à son rythme</b>, en solo, en famille ou entre proches.',
         couleur: 'orange',
         lien: { href: '/apprendre-ludique/', label: 'Apprendre avec le ludique' },
       },
@@ -565,7 +565,7 @@ export const secteurs: Secteur[] = [
         a: 'Nous accompagnons des structures culturelles, associatives et éducatives en Nouvelle-Aquitaine et accueillons volontiers les <b>projets touristiques</b>. Contactez-nous avec votre contexte et vos objectifs.',
       },
       {
-        q: 'Les jeux sont-ils accessibles à toutes et tous ?',
+        q: 'Les jeux sont-ils accessibles à tout le monde ?',
         a: '<b>L’accessibilité</b> fait partie de notre démarche : lisibilité, contrastes, alternatives au son, rythme de jeu libre. Nous en parlons dès la conception.',
       },
     ],
@@ -585,7 +585,7 @@ export const secteurs: Secteur[] = [
     },
     introTitre: 'Et si la visite de votre parc devenait une <b>expédition interactive</b>&nbsp;?',
     intro:
-      'Observer la biodiversité, c’est déjà beaucoup. La comprendre, c’est encore mieux. Chez <b>Loooper!</b>, nous créons des <b>expériences, quiz et histoires interactives</b> qui font découvrir <b>vos espèces, vos missions de conservation et leurs enjeux</b> à chaque personne en visite, <b>en famille, en groupe scolaire ou entre amis</b>. Chaque expérience est pensée <b>accessible, inclusive et éco-conçue</b>.',
+      'Observer la biodiversité, c’est déjà beaucoup. La comprendre, c’est encore mieux. Chez <b>Loooper!</b>, nous créons des <b>expériences, quiz et histoires interactives</b> qui font découvrir <b>vos espèces, vos missions de conservation et leurs enjeux</b> à chaque personne en visite, <b>en famille, en groupe scolaire ou entre proches</b>. Chaque expérience est pensée <b>accessible, inclusive et éco-conçue</b>.',
     cta: 'Parler de mon parc',
     illustration: { img: '/svg/neonVertion/animal.svg', etoiles: 'Yellow' },
     bandeau: 'Orange',
@@ -626,7 +626,7 @@ export const secteurs: Secteur[] = [
       {
         id: 'histoire-interactive',
         texte:
-          'Faites vivre <b>une histoire</b> avec vos contenus&nbsp;: chacun et chacune fait des choix et comprend <b>les enjeux du domaine</b>.',
+          'Faites vivre <b>une histoire</b> avec vos contenus&nbsp;: chaque personne fait des choix et comprend <b>les enjeux du domaine</b>.',
       },
     ],
     projets: ['save-seamulator', 'zemblanite', 'scratch'],
@@ -638,7 +638,7 @@ export const secteurs: Secteur[] = [
     faq: [
       {
         q: 'Avez-vous déjà travaillé sur la biodiversité et la protection de la nature ?',
-        a: 'Oui. <b>Save Seamulator</b>, créé avec l’association ADE Méditerranée, sensibilise les enfants à la biodiversité marine, et nous avons accompagné des collégiennes et collégiens dans la création d’un serious game sur ce même sujet. Nous adaptons cette approche à vos espèces et à vos messages.',
+        a: 'Oui. <b>Save Seamulator</b>, créé avec l’association ADE Méditerranée, sensibilise les enfants à la biodiversité marine, et nous avons accompagné des élèves de collège dans la création d’un serious game sur ce même sujet. Nous adaptons cette approche à vos espèces et à vos messages.',
       },
       {
         q: 'Le jeu doit-il se jouer sur smartphone dans le parc ?',

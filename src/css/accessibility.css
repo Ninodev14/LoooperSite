@@ -989,3 +989,7 @@ body.focus-bar-active #focus-bottom {
   transform: none !important;
   box-shadow: 12px 12px 0 0 var(--accent) !important;
 }
+
+.no-animation .avis-block {
+  transform: none !important;
+}

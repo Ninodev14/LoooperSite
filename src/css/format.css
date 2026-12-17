@@ -722,29 +722,30 @@
 .card-info-visual {
   --accent: #bb6ef6;
   --tint: #ead2fc;
+  --pattern: url('/svg/pattern/pattern-soft-color-purple.svg');
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   height: 200px;
   min-height: 200px;
-  border-bottom: 5px solid #000;
-  background-color: var(--tint);
-  background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1.5px, transparent 1.6px);
-  background-size: 18px 18px;
+  background: var(--tint) var(--pattern) center / cover no-repeat;
+  background-size: 240%;
+  opacity: 0.8;
   overflow: hidden;
 }
 
 .card-info-visual-orange {
   --accent: #f6b254;
   --tint: #fde3bc;
+  --pattern: url('/svg/pattern/pattern-soft-color-orange.svg');
 }
 
 .card-info-visual-blue {
   --accent: #3c61f5;
   --tint: #cfd9fd;
+  --pattern: url('/svg/pattern/pattern-soft-color-blue.svg');
 }
-
 .card-info-visual::before {
   content: '';
   position: absolute;

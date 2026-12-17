@@ -242,7 +242,7 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
           style={`--share-color: ${tagColor};`}>
           <button
             type="button"
-            class="share-toggle text-typo"
+            class="text-typo btn-project"
             aria-expanded="false"
             aria-haspopup="true"
             aria-controls="share-menu">
@@ -256,6 +256,7 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
               stroke-width="2.2"
               stroke-linecap="round"
               stroke-linejoin="round"
+              style="position: relative; z-index: 1;"
               aria-hidden="true">
               <circle cx="18" cy="5" r="3"></circle>
               <circle cx="6" cy="12" r="3"></circle>
@@ -389,7 +390,7 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
   const root = document.querySelector<HTMLElement>('[data-share]');
 
   if (root) {
-    const toggle = root.querySelector<HTMLButtonElement>('.share-toggle')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[aria-controls="share-menu"]')!;
     const menu = root.querySelector<HTMLElement>('.share-menu')!;
     const toast = root.querySelector<HTMLElement>('.share-toast')!;
     const title = root.dataset.title ?? document.title;

@@ -212,16 +212,31 @@
   }
 }
 
-.card-info-container-ressource-li:nth-child(3n + 1) .keywords {
-  background-color: #f6b254;
+/* Alternance des couleurs (les cartes masquées par les filtres ne comptent pas) */
+.card-info-container-ressource-li:nth-child(3n + 1 of :not([style*='display: none'])) {
+  --card-color: #f6b254;
 }
 
-.card-info-container-ressource-li:nth-child(3n + 2) .keywords {
-  background-color: #bb6ef6;
+.card-info-container-ressource-li:nth-child(3n + 2 of :not([style*='display: none'])) {
+  --card-color: #bb6ef6;
 }
 
-.card-info-container-ressource-li:nth-child(3n + 3) .keywords {
-  background-color: #3c61f5;
+.card-info-container-ressource-li:nth-child(3n of :not([style*='display: none'])) {
+  --card-color: #3c61f5;
+}
+
+.card-info-container-ressource-li .keywords {
+  background-color: var(--card-color);
+}
+
+.card-info-container-ressource-li .card-info-container {
+  box-shadow: 12px 12px 0 0 var(--card-color);
+}
+
+@media (hover: hover) {
+  .card-info-container-ressource-li .card-info-container:hover {
+    box-shadow: 18px 18px 0 0 var(--card-color);
+  }
 }
 
 /* Pagination */

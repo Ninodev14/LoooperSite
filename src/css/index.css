@@ -597,6 +597,15 @@
   border-radius: 30px;
   border: 5px solid #000;
   background: #fff;
+  transition:
+    transform 0.45s cubic-bezier(0.25, 1.6, 0.5, 1),
+    box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+  .avis-block:hover {
+    transform: translate(-6px, -6px) rotate(-0.6deg);
+  }
 }
 
 .avis-block-top {
