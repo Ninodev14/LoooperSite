@@ -81,10 +81,6 @@
         color: var(--night);
       }
 
-      [class*='-AppHeader-'] {
-        background: var(--night) !important;
-        border-bottom: 4px solid var(--purple);
-      }
       [class*='AppHeader'] a,
       [class*='AppHeader'] button {
         color: #fff !important;
@@ -179,8 +175,6 @@
       }
 
       [class*='ToolbarContainer']:not([class*='ControlContainer'] *) {
-        background: var(--night) !important;
-        border-bottom: 4px solid var(--purple) !important;
         align-items: center;
       }
       [class*='ToolbarContainer']:not([class*='ControlContainer'] *) > *,
@@ -277,6 +271,34 @@
       .css-oi4kwk-ImageWrapper-checkerboard-checkerboard div {
         display: flex !important;
         gap: 10px !important;
+      }
+
+      .css-8zenuf-AppHeader-css {
+        box-shadow: none !important;
+        height: fit-content !important;
+        margin-left: 2vw !important;
+        top: 10px !important;
+        width: 96vw !important;
+        padding: 0.5rem 0 0.7rem !important;
+        background: rgb(6, 0, 19) !important;
+        border-radius: 120px !important;
+        z-index: 1001 !important;
+        position: fixed;
+        margin-top: 30px !important;
+      }
+
+      .css-1gtfcgu-ToolbarContainer {
+        position: fixed;
+        margin-top: 30px !important;
+        box-shadow: none !important;
+        height: fit-content !important;
+        margin-left: 2vw !important;
+        top: 10px !important;
+        width: 96vw !important;
+        padding: 0.5rem 0 0.7rem !important;
+        background: rgb(6, 0, 19) !important;
+        border-radius: 120px !important;
+        z-index: 100 !important;
       }
     </style>
   </head>
