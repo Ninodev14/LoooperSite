@@ -1,0 +1,13 @@
+<svg width="205" height="166" viewBox="0 0 205 166" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="204.182" height="165.195" fill="#FDE3BC"/>
+<rect width="204.182" height="165.195" fill="url(#pattern0_4233_3195)" fill-opacity="0.2"/>
+<defs>
+<pattern id="pattern0_4233_3195" patternUnits="userSpaceOnUse" patternTransform="matrix(30.1411 0 0 58.8534 87.6471 68.4782)" preserveAspectRatio="none" viewBox="-11.1582 -11.1593 452.266 883.092" width="1" height="1">
+<use xlink:href="#pattern0_4233_3195_inner" transform="translate(-452.266 0)"/>
+<g id="pattern0_4233_3195_inner">
+<path d="M403.064 401.406L381.967 257.336L242.837 315.906V157.906M126.311 0L22.642 34.4714L125.402 193.866L0 222.906M411.151 26.1121L369.77 139.166L197.583 20.7343L161.471 157.906M7.99438 287.749L157.999 279.499L144.566 399.11L286.264 401.406" fill="none" stroke-width="22.3125" stroke-linecap="round" stroke-linejoin="round" stroke="#F6B254"/>
+</g>
+<use xlink:href="#pattern0_4233_3195_inner" transform="translate(-226.133 441.546)"/>
+<use xlink:href="#pattern0_4233_3195_inner" transform="translate(226.133 441.546)"/>
+</pattern></defs>
+</svg>

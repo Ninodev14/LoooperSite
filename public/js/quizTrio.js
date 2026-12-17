@@ -17,7 +17,7 @@
   const answers = [...root.querySelectorAll('.quiz-answer')];
 
   const NB_QUESTIONS = 8;
-  const NOMS = { elodie: 'Elodie', nino: 'Nino', julie: 'Julie' };
+  const NOMS = { elodie: 'Élodie', nino: 'Nino', julie: 'Julie' };
   const KEYS = { 1: 0, 2: 1, 3: 2 };
 
   const QUESTIONS = [
@@ -59,7 +59,7 @@
     {
       q: 'Qui est officiellement la présidente de Loooper! ?',
       who: 'elodie',
-      info: 'Officieusement, Julie pilote tout, et oniriquement, Nino se voit à la tête de Loooper!.',
+      info: 'Officieusement, Julie pilote tout, et oniriquement, Nino se voit à la tête de Loooper!',
     },
     {
       q: 'Qui se voit, oniriquement, à la tête de Loooper! ?',

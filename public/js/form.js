@@ -30,8 +30,8 @@ document.querySelectorAll('.contact .dropdown').forEach(dropdown => {
         const count = [...checkboxes].filter(c => c.checked).length;
         toggle.style.color = count > 0 ? "#000" : "#5a5a5a";
         toggle.textContent = count > 0
-            ? `${count} sélectionné${count > 1 ? 's' : ''}`
-            : "Aucun sélectionné";
+            ? `${count} sélection${count > 1 ? 's' : ''}`
+            : "Aucune sélection";
     };
 
     checkboxes.forEach(cb => cb.addEventListener("change", updateSummary));
@@ -68,7 +68,7 @@ document.querySelectorAll('a[href="#contactForm"][data-format]').forEach(btn => 
 
         const toggle = dropdown.querySelector('.dropdown-toggle');
         const checkedCount = dropdown.querySelectorAll('input[type="checkbox"]:checked').length;
-        toggle.textContent = `${checkedCount} sélectionné${checkedCount > 1 ? 's' : ''}`;
+        toggle.textContent = `${checkedCount} sélection${checkedCount > 1 ? 's' : ''}`;
         toggle.style.color = "#000";
     });
 });

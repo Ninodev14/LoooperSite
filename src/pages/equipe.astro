@@ -7,7 +7,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Notre équipe"
-  description="Découvrez l'équipe passionnée derrière Loooper! : des experts en ludification et expériences interactives au service de vos projets."
+  description="Découvrez l'équipe passionnée derrière Loooper! : une expertise en ludification et en expériences interactives au service de vos projets."
+  ogImage="https://loooper.fr/img/ico/EQUIPE.png"
   ogUrl="https://loooper.fr/equipe"
   currentPage="equipe">
   <section class="mainPageTitle mainPageTitleBlue" data-reveal="down">
@@ -55,8 +56,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <article class="text-basical-container-text">
           <div>
             <p>
-              L’histoire de <b>Loooper!</b> a commencé avec trois étudiants passionnés par le divertissement
-              et l’interactivité. À chaque occasion, nous transformions les événements du quotidien en
+              L’histoire de <b>Loooper!</b> a commencé avec trois camarades d'études passionnés par le
+              divertissement et l’interactivité. À chaque occasion, nous transformions les événements
+              du quotidien en
               <b>expériences ludiques</b>
               : qu’il s’agisse d’un projet scolaire ou d’un anniversaire surprise, notre imagination ne
               connaissait pas de limites.
@@ -74,12 +76,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </a></b
               >
 
-              , nous avons créé une expérience où les visiteurs prenaient part à une équipe et
-              s’affrontaient dans la bonne humeur à travers <b>
-                une expérience interactive sur les tableaux qui les entourent.</b
+              , nous avons créé une expérience où chaque personne prenait part à une équipe pour
+              affronter l’équipe adverse dans la bonne humeur à travers <b>
+                un jeu interactif sur les tableaux qui l’entourent.</b
               > Ce fut une révélation : nous avons compris que la
               <b> ludification</b>
-              pouvait devenir bien plus qu’un simple jeu; un outil puissant pour <b>
+              pouvait devenir bien plus qu’un simple jeu : un outil puissant pour <b>
                 apprendre, sensibiliser et rassembler les gens.</b
               >
             </p>
@@ -96,7 +98,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </article>
         <article class="text-basical-container-img">
           <img
-            src="/img/zizaniePresentation.jpg"
+            src="/img/loooperFonder.jpg"
             alt="Photo prise durant la Bacchanight 2024 au musée des Beaux-Arts de Bordeaux, montrant des personnes qui participent à l'expérience interactive La Zizanie."
           />
         </article>
@@ -125,12 +127,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="protagonistes-card-front">
           <div class="protagonistes-card-img-and-patern protagonistes-card-img-and-patern-blue">
             <div class="protagonistes-card-img">
-              <img src="/img/elodie.jpg" alt="Photo de Elodie Laisne" />
+              <img src="/img/elodie.jpg" alt="Photo d’Élodie Laisne" />
             </div>
           </div>
 
           <div class="protagonistes-card-text">
-            <h3 class="h3 black">Elodie</h3>
+            <h3 class="h3 black">Élodie</h3>
             <h4 class="h2 black">La créative</h4>
             <p class="black link-underline-black"><b>Capacité</b></p>
             <p class="black">
@@ -264,7 +266,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="quiz-step" id="quiz-intro">
           <h3 class="h2 black">Qui est qui ?</h3>
           <p>
-            Tu as bien lu nos cartes ? Pour chaque phrase, retrouve qui est concerné : <b>Elodie</b
+            Tu as bien lu nos cartes ? Pour chaque phrase, retrouve de qui on parle : <b>Élodie</b
             >,&thinsp;
             <b>Nino</b> ou&thinsp;
             <b>Julie</b> en 8 questions.
@@ -284,7 +286,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               data-who="elodie"
               aria-keyshortcuts="1">
               <img src="/img/elodie.jpg" alt="" />
-              <span class="h3 black">Elodie</span>
+              <span class="h3 black">Élodie</span>
               <span class="quiz-key" aria-hidden="true">1</span>
             </button>
             <button
@@ -351,7 +353,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <img
                 id="book-page-part-2-container-img"
                 src="/svg/book/table.svg"
-                alt="Image representant 4 personne assise"
+                alt="Image représentant 4 personnes assises"
               />
               <p class="black" id="book-page-part-2-container-text">
                 Tout commence par un moment d’échange. On prend le temps d’écouter vos besoins, vos
@@ -366,13 +368,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="book-mobile-nav-container">
           <button
             class="book-nav prev book-nav-prev"
-            aria-label="Slide précédent"
+            aria-label="Diapositive précédente"
             title="Précédent">
             <div class="barArrow barArrow1"></div>
             <div class="barArrow barArrow2"></div>
           </button>
           <div class="book-dots" role="tablist" aria-label="Navigation des chapitres"></div>
-          <button class="book-nav next book-nav-next" aria-label="Slide suivant" title="Suivant">
+          <button
+            class="book-nav next book-nav-next"
+            aria-label="Diapositive suivante"
+            title="Suivant">
             <div class="barArrow barArrow1"></div>
             <div class="barArrow barArrow2"></div>
           </button>
@@ -458,9 +463,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             et réfléchie pour aider certaines personnes qui peuvent éprouver des difficultés à naviguer
             sur le web. <b>Nos jeux n’échappent pas à la règle</b>, ils peuvent se jouer au clavier,
             au son ou avec un <b>lecteur d’écran</b>, pour que le plaisir de jouer soit partagé par
-            tous. En matière d’<b>inclusivité</b>, tous les textes ont été rédigés pour être <b
-              >non-genrés</b
-            > et permettre à tous de se sentir à sa place.
+            tout le monde. En matière d’<b>inclusivité</b>, tous les textes ont été rédigés de façon <b
+              >neutre et inclusive</b
+            >, pour que chaque personne se sente à sa place.
           </p>
           <div class="small-spacing"></div>
           <p>
@@ -484,13 +489,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <img class="handicap-arrow" src="/svg/arrow/Type7.svg" alt="" />
           <div class="text-basical-container-img-accecibility-logo">
             <div class="emojie-img-line-besoin-child star star-bot">
-              <img src="/svg/besoin/starPurpleType2.svg" alt="" />
+              <img src="/svg/neonVertion/starPurpleType2.svg" alt="" />
             </div>
             <button id="accecibility-btn-equipe"
               ><img class="handicap-img cursor-light-zone" src="/svg/handicap.svg" alt="" /></button
             >
             <div class="emojie-img-line-besoin-child star star-top">
-              <img src="/svg/besoin/starPurpleType3.svg" alt="" />
+              <img src="/svg/neonVertion/starPurpleType3.svg" alt="" />
             </div>
           </div>
         </div>
@@ -516,7 +521,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <h3
               class="h2 black white-border highlight-no-annim"
               id="book-page-part-1-container-title">
-              Concours Talent des cités 2026
+              Concours Talents des Cités 2026
             </h3>
           </div>
           <p class="black">
@@ -653,7 +658,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   </div>
                 </div>
                 <h3 class="h3 black">
-                  Qu’est-ce qui différencie Loooper! des autres créateurs d’expériences ?
+                  Qu’est-ce qui différencie Loooper! des autres studios d’expériences interactives ?
                 </h3>
               </div>
               <div class="faq-text-espacement">

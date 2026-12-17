@@ -157,7 +157,7 @@ body.normal-cursor .vide * {
 
 /* Menu d’options */
 #accessibility-menu {
-  z-index: 11;
+  z-index: 1001;
   display: none;
   position: fixed;
   bottom: 74px;
@@ -890,14 +890,106 @@ body.focus-bar-active #focus-bottom {
 }
 
 .no-animation svg * {
-  transform: none !important;
   opacity: 1 !important;
 }
 
 .no-animation svg [stroke-dasharray] {
   stroke-dashoffset: 0 !important;
 }
-
 .no-animation svg {
   pointer-events: none !important;
+}
+
+
+.no-animation .cem-step,
+.no-animation .cem-step *,
+.no-animation .cem-step *::before,
+.no-animation .cem-step *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.no-animation .cem-step:hover .cem-num,
+.no-animation .cem-step:hover .cem-card,
+.no-animation .cem-step:hover .cem-card h3 {
+  transform: none;
+}
+
+.no-animation .cem-step-orange .cem-card p::after {
+  display: none;
+}
+
+.no-animation .cem-step:hover .cem-card::after {
+  opacity: 1;
+}
+
+.no-animation .cem-step-orange:hover .cem-card::after {
+  top: -1.4rem;
+  left: calc(100% - 2.8rem);
+  transform: rotate(-8deg);
+}
+
+.no-animation .cem-step-purple:hover .cem-card::after {
+  opacity: 1 !important;
+  top: 4% !important;
+  left: 97% !important;
+  transform: translate(-50%, -50%) rotate(-6deg) !important;
+  transform-origin: center;
+}
+
+.no-animation .cem-step-purple:hover .cem-card {
+  background-size: 100% 33.4%, 100% 33.4%, 100% 33.4%, auto;
+}
+
+.no-animation .card-info-container,
+.no-animation .card-info-animated,
+.no-animation .card-info-visual::before,
+.no-animation .card-info-visual .ico,
+.no-animation .card-info-visual .ico g {
+  transition: none !important;
+}
+
+.no-animation .card-info-container:hover,
+.no-animation .card-info-animated:hover {
+  transform: none !important;
+}
+
+.no-animation .card-info-container-orange:hover,
+.no-animation .card-info-animated.card-info-container-orange:hover {
+  box-shadow: 12px 12px 0 0 #f6b254 !important;
+}
+
+.no-animation .card-info-container-purple:hover,
+.no-animation .card-info-animated.card-info-container-purple:hover {
+  box-shadow: 12px 12px 0 0 #bb6ef6 !important;
+}
+
+.no-animation .card-info-container-blue:hover,
+.no-animation .card-info-animated.card-info-container-blue:hover {
+  box-shadow: 12px 12px 0 0 #3c61f5 !important;
+}
+
+.no-animation .card-info-animated:hover .card-info-visual::before {
+  transform: translate(-50%, -50%) scale(0) !important;
+}
+
+.no-animation .card-info-animated:hover .card-info-visual .ico {
+  transform: none !important;
+}
+
+.no-animation .card-info-animated:hover .card-info-visual .ico g {
+  stroke: #000 !important;
+}
+
+.no-animation .long-card {
+  transition: none !important;
+}
+
+.no-animation .long-card:hover {
+  transform: none !important;
+  box-shadow: 12px 12px 0 0 var(--accent) !important;
+}
+
+.no-animation .avis-block {
+  transform: none !important;
 }

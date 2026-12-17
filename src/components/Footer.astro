@@ -1,3 +1,10 @@
+---
+import { secteurs } from '../data/secteurs';
+import { getPublishedRessources } from '../utils/ressources';
+
+const latestRessources = (await getPublishedRessources()).slice(0, 4);
+---
+
 <div class="menue-nav-ludique-handicap">
   <button id="ludique-btn" class="cursor-light-zone"
     ><img src="/svg/ludique_mode.svg" alt="Activer le mode ludique" /></button
@@ -25,11 +32,11 @@
 </button>
 
 <div id="accessibility-menu">
-  <label class="text-typo black">
+  <label class="text-typo black" style="font-family: 'Open-dyslexic';">
     <input type="checkbox" id="chkOpendyslexic" onchange="toggleOpendyslexic()" />
     Police OpenDyslexic
   </label>
-  <label class="text-typo black">
+  <label class="text-typo black" style="font-family: 'Open Sans', sans-serif; font-weight: 500;">
     <input type="checkbox" id="chkReading" onchange="toggleReading()" />
     Police Lecture
   </label>
@@ -107,17 +114,36 @@
         <a href="/formats/" class="footerTitle link-underline">Nos formats</a>
         <a href="/formats/#foot-form1" class="text-typo">Notre univers</a>
         <a href="/formats/#foot-form2" class="text-typo">Les atouts des formats</a>
-        <a href="/formats/#foot-form3" class="text-typo">FAQ formats</a>
+        <a href="/formats/#foot-form3" class="text-typo">Le format clé en main</a>
+        <a href="/formats/#foot-form4" class="text-typo">FAQ formats</a>
+        <a href="/formats/formats-cle-en-main/" class="text-typo">Tester nos formats clé en main</a>
+      </div>
+
+      <div class="footer-nav-row">
+        <a href="/secteur/" class="footerTitle link-underline">Votre secteur</a>
+        {
+          secteurs.map((x) => (
+            <a href={`/secteur/${x.slug}/`} class="text-typo">
+              {x.nav}
+            </a>
+          ))
+        }
       </div>
       <div class="footer-nav-row">
         <a href="/besoins/" class="footerTitle link-underline">Vos besoins</a>
-        <a href="/apprendre-ludique/" class="text-typo">Apprendre avec le ludique</a>
-        <a href="/sensibiliser-reflechir/" class="text-typo">Sensibiliser et faire réfléchir</a>
-        <a href="/creer-interaction-sociale/" class="text-typo">Créer de l'interaction sociale</a>
-        <a href="/renforcer-cohesion/" class="text-typo">Renforcer la cohésion</a>
-        <a href="/engager-motiver/" class="text-typo">Engager et motiver</a>
-        <a href="/former-efficacement/" class="text-typo">Former efficacement</a>
-        <a href="/communiquer-autrement/" class="text-typo">Communiquer autrement</a>
+        <a href="/besoins/apprendre-ludique/" class="text-typo">Rendre l'apprentissage ludique</a>
+        <a href="/besoins/sensibiliser-reflechir/" class="text-typo"
+          >Sensibiliser et faire réfléchir</a
+        >
+        <a href="/besoins/creer-interaction-sociale/" class="text-typo"
+          >Créer de l'interaction sociale</a
+        >
+        <a href="/besoins/renforcer-cohesion/" class="text-typo">Renforcer la cohésion</a>
+        <a href="/besoins/engager-motiver/" class="text-typo">Engager et motiver</a>
+        <a href="/besoins/former-efficacement/" class="text-typo">Former efficacement</a>
+        <a href="/besoins/marquer-les-esprits/" class="text-typo">Marquer les esprits</a>
+        <a href="/besoins/accueillir-tous-publics/" class="text-typo">Accueillir tous les publics</a
+        >
       </div>
       <div class="footer-nav-row">
         <a href="/equipe/" class="footerTitle link-underline">Notre équipe</a>
@@ -132,6 +158,16 @@
         <a href="/projets/" class="footerTitle link-underline">Nos projets</a>
         <a href="/projets/#foot-prj1" class="text-typo">Nos productions</a>
         <a href="/projets/#foot-prj2" class="text-typo">Parutions médias</a>
+      </div>
+      <div class="footer-nav-row">
+        <a href="/ressources/" class="footerTitle link-underline">Nos ressources</a>
+        {
+          latestRessources.map((article) => (
+            <a href={`/ressources/${article.id}`} class="text-typo">
+              {article.data.title}
+            </a>
+          ))
+        }
       </div>
     </nav>
     <div class="medium-spacing"></div>
@@ -333,7 +369,7 @@
       <div class="footer-map-legal">
         <a href="/plan-du-site/" class="text-typo link-underline-purple">Plan&nbsp;du&nbsp;site</a>
         <a href="/mentions-legales/" class="text-typo link-underline-purple"
-          >Mentions&nbsp;Légales</a
+          >Mentions&nbsp;légales</a
         >
       </div>
     </div>

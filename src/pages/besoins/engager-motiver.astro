@@ -2,15 +2,16 @@
 /**
  * pages/engager-motiver.astro — Engager et motiver
  */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import HistoireInteractive from '../components/Modal/HistoireInteractive.astro';
-import MiniJeu from '../components/Modal/MiniJeu.astro';
-import GeoCaching from '../components/Modal/Geocaching.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HistoireInteractive from '../../components/Modal/HistoireInteractive.astro';
+import MiniJeu from '../../components/Modal/MiniJeu.astro';
+import GeoCaching from '../../components/Modal/Geocaching.astro';
 ---
 
 <BaseLayout
   title="Engager et motiver"
-  description="Stimulez l'implication et la motivation de vos collaborateurs grâce à la ludification Loooper!."
+  description="Stimulez l'implication et la motivation de vos équipes grâce à la ludification Loooper!"
+  ogImage="https://loooper.fr/img/ico/BESOINS.png"
   ogUrl="https://loooper.fr/engager-motiver"
   currentPage="engager-motiver">
   <section class="mainPageTitle mainPageTitlePurple" data-reveal="down">
@@ -38,7 +39,7 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
     <p class="h3">></p>
     <a href="/besoins/">Vos besoins</a>
     <p class="h3">></p><a
-      href="/engager-motiver/"
+      href="/besoins/engager-motiver/"
       class="end-chield highlight-no-annim blue black-border-small">
       Engager et motiver
     </a>
@@ -69,15 +70,11 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
     <article class="text-basical-container-emojie">
       <div class="emojie-img-line-container-besoin-child">
         <div class="emojie-img-line-besoin-child star">
-          <img src="/svg/besoin/starYellowType2.svg" alt="" />
+          <img src="/svg/neonVertion/starYellowType2.svg" alt="" />
         </div>
-        <img
-          class="emojie-img-line-besoin-child"
-          src="/svg/besoin/starPodium.svg"
-          alt=""
-        />
+        <img class="emojie-img-line-besoin-child" src="/svg/neonVertion/starPodium.svg" alt="" />
         <div class="emojie-img-line-besoin-child star2">
-          <img src="/svg/besoin/starYellowType1.svg" alt="" />
+          <img src="/svg/neonVertion/starYellowType1.svg" alt="" />
         </div>
       </div>
     </article>
@@ -91,7 +88,10 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
       <div class="small-medium-spacing"></div>
       <div class="long-card-wrapper">
         <article class="long-card long-card-orange">
-          <img src="/img/long-card/mini-jeu.jpg" alt="Écran d'un mini-jeu web posant une question vrai ou faux" />
+          <img
+            src="/img/long-card/mini-jeu.jpg"
+            alt="Écran d'un mini-jeu web posant une question vrai ou faux"
+          />
           <div class="long-card-text-content">
             <div>
               <h3
@@ -108,7 +108,7 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
               data-modal="modal-mini-jeu"
               aria-haspopup="dialog"
               class="text-typo btn-project btn-modal btn-white-background"
-              aria-label="En savoir plus sur les Mini-jeu">
+              aria-label="En savoir plus sur le mini-jeu">
               <span>En savoir plus</span>
             </button>
           </div>
@@ -136,14 +136,17 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
               data-modal="modal-histoire-interactive"
               aria-haspopup="dialog"
               class="text-typo btn-project btn-modal btn-white-background"
-              aria-label="En savoir plus sur les Histoire interactive">
+              aria-label="En savoir plus sur l’histoire interactive">
               <span>En savoir plus</span>
             </button>
           </div>
         </article>
 
         <article class="long-card long-card-blue">
-          <img src="/img/long-card/geocaching.jpg" alt="Écran d'une carte de Bordeaux avec plusieurs points de repère, illustrant un géocaching" />
+          <img
+            src="/img/long-card/geocaching.jpg"
+            alt="Écran d'une carte de Bordeaux avec plusieurs points de repère, illustrant un géocaching"
+          />
           <div class="long-card-text-content">
             <div>
               <h3
@@ -160,7 +163,7 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
               data-modal="modal-geocaching"
               aria-haspopup="dialog"
               class="text-typo btn-project btn-modal btn-white-background"
-              aria-label="En savoir plus sur le Géocaching">
+              aria-label="En savoir plus sur le géocaching">
               <span>En savoir plus</span>
             </button>
           </div>
@@ -217,7 +220,7 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
               </div>
               <p class="black">
                 En rendant l’expérience interactive et mémorable, vos publics ressentent <b
-                  >une affection positive</b
+                  >une émotion positive</b
                 > envers votre projet. Cela favorise <b>l’attachement</b>
                 et encourage <b>la fidélité</b> sur le long terme.
               </p>

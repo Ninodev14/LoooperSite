@@ -3,20 +3,23 @@ const currentPath = Astro.url.pathname;
 
 const besoinsPaths = [
   '/besoins/',
-  '/apprendre-ludique/',
-  '/sensibiliser-reflechir/',
-  '/creer-interaction-sociale/',
-  '/renforcer-cohesion/',
-  '/engager-motiver/',
-  '/former-efficacement/',
-  '/communiquer-autrement/',
+  '/besoins/apprendre-ludique/',
+  '/besoins/sensibiliser-reflechir/',
+  '/besoins/creer-interaction-sociale/',
+  '/besoins/renforcer-cohesion/',
+  '/besoins/engager-motiver/',
+  '/besoins/former-efficacement/',
+  '/besoins/marquer-les-esprits/',
+  '/besoins/accueillir-tous-publics/',
 ];
 
 const isHome = currentPath === '/';
-const isFormats = currentPath === '/formats/';
+const isFormats = currentPath === '/formats/' || currentPath.startsWith('/formats/');
 const isBesoins = besoinsPaths.includes(currentPath);
+const isVotreSecteur = currentPath === '/secteur/' || currentPath.startsWith('/secteur/');
 const isEquipe = currentPath === '/equipe/';
 const isProjets = currentPath === '/projets/';
+const isRessources = currentPath.startsWith('/ressources');
 
 const activeClassOrange = 'highlight orange black white-border-small';
 const activeClassPurple = 'highlight purple black white-border-small';
@@ -38,7 +41,59 @@ const activeClassBlue = 'highlight blue black white-border-small';
           class:list={['header-typo-pc link-underline-fill', isFormats && activeClassBlue]}>
           Nos formats
         </a>
-
+        <div class="dropdown">
+          <div class:list={['dropdown-text-arrow', isVotreSecteur && activeClassPurple]}>
+            <a
+              href="/secteur/"
+              class:list={[
+                'header-typo-pc link-underline-fill',
+                isVotreSecteur && 'white-border-small black ',
+              ]}>
+              Votre secteur
+            </a>
+            <div class="dropdown-arrow">
+              <div class="line1"></div>
+              <div class="line2"></div>
+            </div>
+          </div>
+          <div class="dropdown-menu">
+            <a
+              class:list={[
+                'header-typo-pc',
+                currentPath === '/secteur/musees-patrimoine/' && 'link-underline',
+              ]}
+              href="/secteur/musees-patrimoine/">Musées et patrimoine</a
+            >
+            <a
+              class:list={[
+                'header-typo-pc',
+                currentPath === '/secteur/ecoles-education/' && 'link-underline',
+              ]}
+              href="/secteur/ecoles-education/">Écoles et éducation</a
+            >
+            <a
+              class:list={[
+                'header-typo-pc',
+                currentPath === '/secteur/entreprises-rse/' && 'link-underline',
+              ]}
+              href="/secteur/entreprises-rse/">Entreprises et RSE</a
+            >
+            <a
+              class:list={[
+                'header-typo-pc',
+                currentPath === '/secteur/tourisme-territoires/' && 'link-underline',
+              ]}
+              href="/secteur/tourisme-territoires/">Tourisme et territoires</a
+            >
+            <a
+              class:list={[
+                'header-typo-pc',
+                currentPath === '/secteur/zoos-parcs-animaliers/' && 'link-underline',
+              ]}
+              href="/secteur/zoos-parcs-animaliers/">Zoos et parcs animaliers</a
+            >
+          </div>
+        </div>
         <div class="dropdown">
           <div class:list={['dropdown-text-arrow', isBesoins && activeClassOrange]}>
             <a
@@ -58,51 +113,58 @@ const activeClassBlue = 'highlight blue black white-border-small';
             <a
               class:list={[
                 'header-typo-pc',
-                currentPath === '/apprendre-ludique/' && 'link-underline',
+                currentPath === '/besoins/apprendre-ludique/' && 'link-underline',
               ]}
-              href="/apprendre-ludique/">Apprendre avec le ludique</a
+              href="/besoins/apprendre-ludique/">Rendre l'apprentissage ludique</a
             >
             <a
               class:list={[
                 'header-typo-pc',
-                currentPath === '/sensibiliser-reflechir/' && 'link-underline',
+                currentPath === '/besoins/sensibiliser-reflechir/' && 'link-underline',
               ]}
-              href="/sensibiliser-reflechir/">Sensibiliser et faire réfléchir</a
+              href="/besoins/sensibiliser-reflechir/">Sensibiliser et faire réfléchir</a
             >
             <a
               class:list={[
                 'header-typo-pc',
-                currentPath === '/creer-interaction-sociale/' && 'link-underline',
+                currentPath === '/besoins/creer-interaction-sociale/' && 'link-underline',
               ]}
-              href="/creer-interaction-sociale/">Créer de l'interaction sociale</a
+              href="/besoins/creer-interaction-sociale/">Créer de l'interaction sociale</a
             >
             <a
               class:list={[
                 'header-typo-pc',
-                currentPath === '/renforcer-cohesion/' && 'link-underline',
+                currentPath === '/besoins/renforcer-cohesion/' && 'link-underline',
               ]}
-              href="/renforcer-cohesion/">Renforcer la cohésion</a
+              href="/besoins/renforcer-cohesion/">Renforcer la cohésion</a
             >
             <a
               class:list={[
                 'header-typo-pc',
-                currentPath === '/engager-motiver/' && 'link-underline',
+                currentPath === '/besoins/engager-motiver/' && 'link-underline',
               ]}
-              href="/engager-motiver/">Engager et motiver</a
+              href="/besoins/engager-motiver/">Engager et motiver</a
             >
             <a
               class:list={[
                 'header-typo-pc',
-                currentPath === '/former-efficacement/' && 'link-underline',
+                currentPath === '/besoins/former-efficacement/' && 'link-underline',
               ]}
-              href="/former-efficacement/">Former efficacement</a
+              href="/besoins/former-efficacement/">Former efficacement</a
             >
             <a
               class:list={[
                 'header-typo-pc',
-                currentPath === '/communiquer-autrement/' && 'link-underline',
+                currentPath === '/besoins/marquer-les-esprits/' && 'link-underline',
               ]}
-              href="/communiquer-autrement/">Communiquer autrement</a
+              href="/besoins/marquer-les-esprits/">Marquer les esprits</a
+            >
+            <a
+              class:list={[
+                'header-typo-pc',
+                currentPath === '/besoins/accueillir-tous-publics/' && 'link-underline',
+              ]}
+              href="/besoins/accueillir-tous-publics/">Accueillir tous les publics</a
             >
           </div>
         </div>
@@ -290,6 +352,11 @@ const activeClassBlue = 'highlight blue black white-border-small';
           class:list={['header-typo-pc link-underline-fill', isProjets && activeClassBlue]}>
           Nos projets
         </a>
+        <a
+          href="/ressources/"
+          class:list={['header-typo-pc link-underline-fill', isRessources && activeClassOrange]}>
+          Nos ressources
+        </a>
         <a href="#contactForm" class="header-typo-pc btn-project">
           <span>J'ai un projet !</span>
           <div class="arrow-container">
@@ -321,7 +388,7 @@ const activeClassBlue = 'highlight blue black white-border-small';
     <div id="menu-tel">
       <div class="menu-tel-nav">
         <a href="/" class:list={['h3', isHome && 'highlight purple black white-border-small']}>
-          <img class="img-logo" src="/svg/header/index.svg" alt="" />
+          <img class="img-logo" src="/svg/header/accueil.svg" alt="" />
           Accueil
         </a>
         <a
@@ -330,6 +397,19 @@ const activeClassBlue = 'highlight blue black white-border-small';
           <img class="img-logo" src="/svg/header/format.svg" alt="" />
           Nos formats
         </a>
+
+        <div class="btn-slide-container">
+          <a
+            href="/secteur/"
+            class:list={['h3', isVotreSecteur && 'highlight purple black white-border-small']}>
+            <img class="img-logo" src="/svg/header/secteur.svg" alt="" />
+            Votre secteur
+          </a>
+          <button class="btn-slide" data-target="sub-secteur" aria-label="Ouvrir Votre secteur">
+            <img class="img-logo" src="/svg/arrowW.svg" alt="" />
+          </button>
+        </div>
+
         <div class="btn-slide-container">
           <a
             href="/besoins/"
@@ -337,10 +417,11 @@ const activeClassBlue = 'highlight blue black white-border-small';
             <img class="img-logo" src="/svg/header/besoin.svg" alt="" />
             Vos besoins
           </a>
-          <button id="btn-slide">
+          <button class="btn-slide" data-target="sub-besoins" aria-label="Ouvrir Vos besoins">
             <img class="img-logo" src="/svg/arrowW.svg" alt="" />
           </button>
         </div>
+
         <a
           href="/equipe/"
           class:list={['h3', isEquipe && 'highlight purple black white-border-small']}>
@@ -353,6 +434,12 @@ const activeClassBlue = 'highlight blue black white-border-small';
           <img class="img-logo" src="/svg/header/projet.svg" alt="" />
           Nos projets
         </a>
+        <a
+          href="/ressources/"
+          class:list={['h3', isRessources && 'highlight orange black white-border-small']}>
+          <img class="img-logo" src="/svg/header/ressource.svg" alt="" />
+          Nos ressources
+        </a>
         <a href="#contactForm" class="h3 btn-project" id="btn-close">
           <span>J'ai un projet !</span>
           <div class="arrow-container">
@@ -362,38 +449,86 @@ const activeClassBlue = 'highlight blue black white-border-small';
         <div class="null-object"></div>
       </div>
 
-      <div class="menu-tel-sub">
+      <!-- Sous-menu secteur -->
+      <div class="menu-tel-sub" id="sub-secteur">
         <div class="menu-tel-sub-container">
-          <button id="btn-back">
+          <button class="btn-back" aria-label="Retour">
             <img src="/svg/arrowW.svg" alt="" />
           </button>
           <a
-            class:list={['h3', currentPath === '/apprendre-ludique/' && 'link-underline']}
-            href="/apprendre-ludique/">Apprendre avec le ludique</a
+            class:list={['h3', currentPath === '/secteur/musees-patrimoine/' && 'link-underline']}
+            href="/secteur/musees-patrimoine/">Musées et patrimoine</a
           >
           <a
-            class:list={['h3', currentPath === '/sensibiliser-reflechir/' && 'link-underline']}
-            href="/sensibiliser-reflechir/">Sensibiliser et faire réfléchir</a
+            class:list={['h3', currentPath === '/secteur/ecoles-education/' && 'link-underline']}
+            href="/secteur/ecoles-education/">Écoles et éducation</a
           >
           <a
-            class:list={['h3', currentPath === '/creer-interaction-sociale/' && 'link-underline']}
-            href="/creer-interaction-sociale/">Créer de l'interaction sociale</a
+            class:list={['h3', currentPath === '/secteur/entreprises-rse/' && 'link-underline']}
+            href="/secteur/entreprises-rse/">Entreprises et RSE</a
           >
           <a
-            class:list={['h3', currentPath === '/renforcer-cohesion/' && 'link-underline']}
-            href="/renforcer-cohesion/">Renforcer la cohésion</a
+            class:list={[
+              'h3',
+              currentPath === '/secteur/tourisme-territoires/' && 'link-underline',
+            ]}
+            href="/secteur/tourisme-territoires/">Tourisme et territoires</a
           >
           <a
-            class:list={['h3', currentPath === '/engager-motiver/' && 'link-underline']}
-            href="/engager-motiver/">Engager et motiver</a
+            class:list={['h3', currentPath === '/secteur/zoos-parcs-animaliers/' && 'link-underline']}
+            href="/secteur/zoos-parcs-animaliers/">Zoos et parcs animaliers</a
+          >
+          <div class="null-object"></div>
+          <div class="null-object"></div>
+        </div>
+      </div>
+
+      <!-- Sous-menu besoins -->
+      <div class="menu-tel-sub" id="sub-besoins">
+        <div class="menu-tel-sub-container">
+          <button class="btn-back" aria-label="Retour">
+            <img src="/svg/arrowW.svg" alt="" />
+          </button>
+          <a
+            class:list={['h3', currentPath === '/besoins/apprendre-ludique/' && 'link-underline']}
+            href="/besoins/apprendre-ludique/">Rendre l'apprentissage ludique</a
           >
           <a
-            class:list={['h3', currentPath === '/former-efficacement/' && 'link-underline']}
-            href="/former-efficacement/">Former efficacement</a
+            class:list={[
+              'h3',
+              currentPath === '/besoins/sensibiliser-reflechir/' && 'link-underline',
+            ]}
+            href="/besoins/sensibiliser-reflechir/">Sensibiliser et faire réfléchir</a
           >
           <a
-            class:list={['h3', currentPath === '/communiquer-autrement/' && 'link-underline']}
-            href="/communiquer-autrement/">Communiquer autrement</a
+            class:list={[
+              'h3',
+              currentPath === '/besoins/creer-interaction-sociale/' && 'link-underline',
+            ]}
+            href="/besoins/creer-interaction-sociale/">Créer de l'interaction sociale</a
+          >
+          <a
+            class:list={['h3', currentPath === '/besoins/renforcer-cohesion/' && 'link-underline']}
+            href="/besoins/renforcer-cohesion/">Renforcer la cohésion</a
+          >
+          <a
+            class:list={['h3', currentPath === '/besoins/engager-motiver/' && 'link-underline']}
+            href="/besoins/engager-motiver/">Engager et motiver</a
+          >
+          <a
+            class:list={['h3', currentPath === '/besoins/former-efficacement/' && 'link-underline']}
+            href="/besoins/former-efficacement/">Former efficacement</a
+          >
+          <a
+            class:list={['h3', currentPath === '/besoins/marquer-les-esprits/' && 'link-underline']}
+            href="/besoins/marquer-les-esprits/">Marquer les esprits</a
+          >
+          <a
+            class:list={[
+              'h3',
+              currentPath === '/besoins/accueillir-tous-publics/' && 'link-underline',
+            ]}
+            href="/besoins/accueillir-tous-publics/">Accueillir tous les publics</a
           >
           <div class="null-object"></div>
           <div class="null-object"></div>

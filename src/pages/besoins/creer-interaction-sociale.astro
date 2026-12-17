@@ -1,35 +1,41 @@
 ---
 /**
- * pages/renforcer-cohesion.astro — Renforcer la cohésion
+ * pages/creer-interaction-sociale.astro — Créer de l'interaction sociale
  */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Quiz from '../components/Modal/Quiz.astro';
-import EscapeGame from '../components/Modal/EscapeGame.astro';
-import GeoCaching from '../components/Modal/Geocaching.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JeuVideo from '../../components/Modal/JeuVideo.astro';
+import Quiz from '../../components/Modal/Quiz.astro';
+import JeuSociete from '../../components/Modal/JeuSociete.astro';
 ---
 
 <BaseLayout
-  title="Renforcer la cohésion"
-  description="Soudez vos équipes autour d'expériences collectives mémorables conçues sur mesure par Loooper!."
-  ogUrl="https://loooper.fr/renforcer-cohesion"
-  currentPage="renforcer-cohesion">
-  <section class="mainPageTitle mainPageTitleOrange" data-reveal="down">
+  title="Créer de l'interaction sociale"
+  description="Favorisez les échanges et brisez la glace au sein d’un groupe grâce aux formats interactifs Loooper!"
+  ogImage="https://loooper.fr/img/ico/BESOINS.png"
+  ogUrl="https://loooper.fr/creer-interaction-sociale"
+  currentPage="creer-interaction-sociale">
+  <section class="mainPageTitle mainPageTitlePurple" data-reveal="down">
     <h1 class="h1 container-width white-border black">
       Loooper! c’est <span> </span>
       <div class="paterneTitleContainer">
-        <span class="paterneTitle paterneTitlePurple">renforcer </span><span
+        <span class="paterneTitle paterneTitleBlue">créer </span><span class="paterneTitleContour"
+          >créer
+        </span>
+      </div>
+      <div class="paterneTitleContainer">
+        <span class="paterneTitle paterneTitleBlue">de </span><span class="paterneTitleContour"
+          >de
+        </span>
+      </div>
+      <div class="paterneTitleContainer">
+        <span class="paterneTitle paterneTitleBlue">l'interaction </span><span
           class="paterneTitleContour"
-          >renforcer
+          >l'interaction
         </span>
       </div>
       <div class="paterneTitleContainer">
-        <span class="paterneTitle paterneTitlePurple">la </span><span class="paterneTitleContour"
-          >la
-        </span>
-      </div>
-      <div class="paterneTitleContainer">
-        <span class="paterneTitle paterneTitlePurple">cohésion</span><span
-          class="paterneTitleContour">cohésion</span
+        <span class="paterneTitle paterneTitleBlue">sociale</span><span class="paterneTitleContour"
+          >sociale</span
         >
       </div>
     </h1>
@@ -37,12 +43,12 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
   <div class="container-width ariane-net h3" data-reveal="down">
     <a href="/">Accueil </a>
     <p class="h3">></p>
-    <a href="/besoins">Vos besoins</a>
+    <a href="/besoins/">Vos besoins</a>
     <p class="h3">></p><a
-      href="/renforcer-cohesion"
-      class="end-chield highlight-no-annim purple black-border-small">
-      Renforcer la cohésion</a
-    >
+      href="/besoins/creer-interaction-sociale/"
+      class="end-chield highlight-no-annim blue black-border-small">
+      Créer de l'interaction sociale
+    </a>
   </div>
 
   <div class="large-spacing"></div>
@@ -51,18 +57,19 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
     <article class="text-basical-container-text-long">
       <div>
         <h2 class="h2 black white-border">
-          Renforcer des liens avec des activités collectives immersives ?
+          Susciter des rencontres à travers une expérience conviviale ?
         </h2>
         <div class="small-medium-spacing"></div>
         <p>
-          Chez <b>Loooper!</b>, nous sommes convaincus que <b class="highlight orange"
-            >la cohésion</b
-          > est la clé d’un groupe <b>solide et motivé</b>. Grâce à <b class="highlight purple"
-            >des activités interactives et ludiques</b
-          >, nous favorisons <b>le renforcement des liens</b>, <b>la collaboration</b> et l'épanouissement
-          d'un véritable <b>esprit d'équipe</b> chez les participants. Chaque expérience se transforme
-          en une opportunité <b class="highlight blue"
-            >de partage, de collaboration et de création de souvenirs</b
+          Chez <b>Loooper!</b>, nous concevons <b class="highlight orange"
+            >des expériences interactives</b
+          > qui facilitent <b>le contact</b>, brisent la glace et créent <b
+            >des moments inoubliables</b
+          >. Avec <b>le ludique</b>, chaque personne trouve <b class="highlight purple"
+            >un terrain de partage</b
+          > : <b>discussions, rires, défis et coopération</b>. Nos expériences créent <b
+            class="highlight blue">un moment idéal</b
+          > pour <b>découvrir autrui</b>, dépasser les bulles sociales et passer <b>un moment convivial</b
           >.
         </p>
       </div>
@@ -70,15 +77,11 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
     <article class="text-basical-container-emojie">
       <div class="emojie-img-line-container-besoin-child">
         <div class="emojie-img-line-besoin-child star">
-          <img src="/svg/besoin/starBlueType2.svg" alt="" />
+          <img src="/svg/neonVertion/starYellowType2.svg" alt="" />
         </div>
-        <img
-          class="emojie-img-line-besoin-child"
-          src="/svg/besoin/group.svg"
-          alt="Image representant un groupe de personne"
-        />
+        <img class="emojie-img-line-besoin-child" src="/svg/neonVertion/connection.svg" alt="" />
         <div class="emojie-img-line-besoin-child star2">
-          <img src="/svg/besoin/starBlueType1.svg" alt="" />
+          <img src="/svg/neonVertion/starYellowType1.svg" alt="" />
         </div>
       </div>
     </article>
@@ -92,42 +95,19 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
       <div class="small-medium-spacing"></div>
       <div class="long-card-wrapper">
         <article class="long-card long-card-orange">
-          <img src="/img/long-card/escape.jpg" alt="Écran d'un escape game numérique présentant une scène de crime" />
+          <img src="/img/long-card/cart-cartel.jpg" alt="Écran du quiz Cartes & Cartels" />
           <div class="long-card-text-content">
             <div>
               <h3
                 class="h2 black white-border highlight-no-annim orange"
                 id="book-page-part-1-container-title">
-                Escape game
-              </h3>
-            </div>
-            <p class="black">
-              Développez <b>la coopération, la communication et l’entraide</b>. Unissez
-              <b>vos forces</b> pour atteindre un objectif commun.
-            </p>
-            <button
-              data-modal="modal-escape-game"
-              aria-haspopup="dialog"
-              class="text-typo btn-project btn-modal btn-white-background"
-              aria-label="En savoir plus sur les Escape game">
-              <span>En savoir plus</span>
-            </button>
-          </div>
-        </article>
-
-        <article class="long-card long-card-purple">
-          <img src="/img/long-card/cart-cartel.jpg" alt="Écran du quiz Cartes & Cartels" />
-          <div class="long-card-text-content">
-            <div>
-              <h3
-                class="h2 black white-border highlight-no-annim purple"
-                id="book-page-part-1-container-title">
                 Quiz
               </h3>
             </div>
             <p class="black">
-              Stimulez <b>la compétition bienveillante</b>, favorisez
-              <b>l’interaction</b> et créez <b>des moments de complicité</b> autour de thématiques variées.
+              Encouragez <b>la collaboration</b> ou <b>la compétition bienveillante</b>, engagez <b
+                >des discussions</b
+              > et créez <b>des moments de complicité</b> autour d’un sujet commun.
             </p>
             <button
               data-modal="modal-quiz"
@@ -139,25 +119,53 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
           </div>
         </article>
 
+        <article class="long-card long-card-purple">
+          <img
+            src="/img/long-card/biker.jpg"
+            alt="Personnes jouant au jeu de société Bikers au Grand Cœur"
+          />
+          <div class="long-card-text-content">
+            <div>
+              <h3
+                class="h2 black white-border highlight-no-annim purple"
+                id="book-page-part-1-container-title">
+                Jeu de société
+              </h3>
+            </div>
+            <p class="black">
+              Utilisez <b>des mécaniques ludiques</b>, favorisez <b>les échanges</b> et engagez <b
+                >la discussion</b
+              > sur diverses thématiques.
+            </p>
+            <button
+              data-modal="modal-jeu-societe"
+              aria-haspopup="dialog"
+              class="text-typo btn-project btn-modal btn-white-background"
+              aria-label="En savoir plus sur le jeu de société">
+              <span>En savoir plus</span>
+            </button>
+          </div>
+        </article>
+
         <article class="long-card long-card-blue">
-          <img src="/img/long-card/geocaching.jpg" alt="Écran d'une carte de Bordeaux avec plusieurs points de repère, illustrant un géocaching" />
+          <img src="/img/long-card/game.jpg" alt="Écran du jeu vidéo Zemblanité" />
           <div class="long-card-text-content">
             <div>
               <h3
                 class="h2 black white-border highlight-no-annim blue"
                 id="book-page-part-1-container-title">
-                Geocaching
+                Jeu vidéo multijoueur
               </h3>
             </div>
             <p class="black">
-              Partez <b>à plusieurs</b> à la découverte d’un lieu, résolvez <b>des énigmes</b> sur le
-              terrain et renforcez <b>les liens</b> en collaborant.
+              Rassemblez-vous, à distance ou en présentiel, autour d’un objectif commun.
+              <b>Coopérez</b> ou <b>affrontez-vous</b> pour créer <b>un moment de partage</b>.
             </p>
             <button
-              data-modal="modal-geocaching"
+              data-modal="modal-jeu-video"
               aria-haspopup="dialog"
               class="text-typo btn-project btn-modal btn-white-background"
-              aria-label="En savoir plus sur le Géocaching">
+              aria-label="En savoir plus sur les jeux vidéo">
               <span>En savoir plus</span>
             </button>
           </div>
@@ -175,7 +183,9 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
   <div class="zoom-container-center">
     <div class="zoom-container background-interogation background-interogation-purple">
       <section class="container-width">
-        <h2 class="h2 black">Des questions sur les expériences interactives de coopération ?</h2>
+        <h2 class="h2 black">
+          Des questions sur les expériences de création d'interaction sociale ?
+        </h2>
         <div class="small-medium-spacing"></div>
         <div class="wrapper-faq-container-info">
           <div class="wrapper-faq-container-info-row">
@@ -188,13 +198,13 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
                   </div>
                 </div>
                 <h3 class="h3 black">
-                  Peut-on organiser une activité de cohésion pour un séminaire d’entreprise ?
+                  Est-ce que le jeu fonctionne même avec des groupes qui ne se connaissent pas ?
                 </h3>
               </div>
               <p class="black">
-                <b>Oui !</b> Nos formats peuvent être adaptés <b>aux séminaires interactifs</b> et
-                <b>aux événements professionnels</b>. Ils renforcent <b>la collaboration</b> et contribuent
-                à créer une ambiance de travail plus <b>positive</b>.
+                Absolument ! Le jeu est<b> un facilitateur naturel de rencontres.</b> Il brise les barrières
+                sociales, encourage <b>les échanges</b> et crée <b>une dynamique conviviale</b>,
+                même entre personnes qui ne se connaissent pas.
               </p>
             </article>
           </div>
@@ -208,13 +218,14 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
                   </div>
                 </div>
                 <h3 class="h3 black">
-                  Les activités de cohésion fonctionnent-elles uniquement en présentiel ?
+                  Le jeu permet-il de rassembler des personnes de cultures ou d’âges différents ?
                 </h3>
               </div>
               <p class="black">
-                <b>Pas du tout</b>. Nous concevons aussi des expériences <b>en distanciel</b>,
-                parfaites pour les équipes en <b>télétravail</b> ou <b>réparties géographiquement</b
-                >.
+                Oui. Grâce à ses règles universelles et son côté accessible, le jeu est un langage
+                commun qui favorise le partage <b>intergénérationnel</b> et
+                <b>interculturel</b>. Chez <b>Loooper!</b>, nous <b>adaptons</b> chaque expérience pour
+                inclure les publics <b>de votre choix</b>.
               </p>
             </article>
           </div>
@@ -223,9 +234,9 @@ import GeoCaching from '../components/Modal/Geocaching.astro';
     </div>
   </div>
 
+  <JeuVideo />
   <Quiz />
-  <EscapeGame />
-  <GeoCaching />
+  <JeuSociete />
 
   <script src="/js/modal.js" defer></script>
   <script src="/js/faq.js" defer></script>

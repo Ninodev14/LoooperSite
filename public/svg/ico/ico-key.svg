@@ -1,0 +1,39 @@
+<svg class="ico ico-key" width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="overflow:visible">
+<style>
+/* La clé tourne dans la serrure (retournement autour de son axe) */
+@keyframes key-turn { 0%,100% { transform: scaleY(1); } 35%,65% { transform: scaleY(-1); } }
+@keyframes key-spark { 0% { opacity: 1; transform: none; } 55% { opacity: 0; transform: translate(var(--tx), var(--ty)); } 56% { opacity: 0; transform: none; } 100% { opacity: 1; transform: none; } }
+
+:is(.card-info-container,.mini-card,.revers-mini-card):hover .ico-key .key-turn { transform-origin: 0 70px; animation: key-turn 1.8s ease-in-out infinite; }
+:is(.card-info-container,.mini-card,.revers-mini-card):hover .ico-key .key-spark { animation: key-spark 1.2s ease-out infinite; }
+:is(.card-info-container,.mini-card,.revers-mini-card):hover .ico-key .key-spark2 { animation-delay: .12s; }
+:is(.card-info-container,.mini-card,.revers-mini-card):hover .ico-key .key-spark3 { animation-delay: .24s; }
+
+@media (prefers-reduced-motion: reduce) { .ico-key * { animation: none !important; } }
+</style>
+<g stroke="#3C61F5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+
+  <g transform="translate(-4 -6) rotate(45 70 70)">
+    <g class="key-turn">
+      <!-- anneau à trèfle (lobes écartés) -->
+      <circle cx="16" cy="70" r="10"/>
+      <circle cx="44" cy="70" r="10"/>
+      <circle cx="30" cy="56" r="10"/>
+      <circle cx="30" cy="84" r="10"/>
+      <circle cx="30" cy="70" r="4"/>
+      <!-- collerette -->
+      <path d="M66 62V78"/>
+      <path d="M74 65V75"/>
+      <!-- tige -->
+      <path d="M54 70H128"/>
+      <!-- dents -->
+      <path d="M128 70V88H118V80H110V88H100V70"/>
+    </g>
+    <!-- étincelles en éventail autour du bout (128,70) -->
+    <path class="key-spark"            style="--tx:6px;--ty:0px"    d="M144 70H154"/>
+    <path class="key-spark key-spark2" style="--tx:5px;--ty:-3.5px" d="M141 61L149 55"/>
+    <path class="key-spark key-spark3" style="--tx:5px;--ty:3.5px"  d="M141 79L149 85"/>
+  </g>
+
+</g>
+</svg>
