@@ -1,11 +1,12 @@
-/* Aperçu Decap : reproduit src/pages/ressources/[id].astro */
 (function () {
-  CMS.registerPreviewStyle('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Titan+One&display=swap');
+  CMS.registerPreviewStyle(
+    'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Titan+One&display=swap',
+  );
   CMS.registerPreviewStyle('/css/style.min.css');
   CMS.registerPreviewStyle(
     `*, *::before, *::after { cursor: auto !important; }
      a, button { cursor: pointer !important; }
-     html, body { visibility: visible; margin: 0; background-color: var(--backgroundColor); overflow-x: hidden; }`,
+     html, body {     border-top: #ffffff 2px solid; visibility: visible; margin: 0; background-color: var(--backgroundColor); overflow-x: hidden; }`,
     { raw: true },
   );
 
@@ -117,7 +118,11 @@
                   'a',
                   { className: 'text-typo btn-project' },
                   h('span', null, block.buttonLabel || "J'ai un projet !"),
-                  h('div', { className: 'arrow-container' }, h('img', { src: '/svg/arrowW.svg', alt: '' })),
+                  h(
+                    'div',
+                    { className: 'arrow-container' },
+                    h('img', { src: '/svg/arrowW.svg', alt: '' }),
+                  ),
                 ),
               ),
             );
@@ -176,7 +181,11 @@
                 (data.tags || []).map((tag) =>
                   h(
                     'a',
-                    { key: tag, className: 'text-typo keywords-article', style: { backgroundColor: COLOR } },
+                    {
+                      key: tag,
+                      className: 'text-typo keywords-article',
+                      style: { backgroundColor: COLOR },
+                    },
                     tag,
                   ),
                 ),
@@ -186,10 +195,17 @@
                 'figure',
                 { className: 'home-article-image', style: { '--tag-color': COLOR } },
                 data.image &&
-                  h('img', { src: asset(data.image), alt: data.imageAlt || data.imageLegend || data.title }),
+                  h('img', {
+                    src: asset(data.image),
+                    alt: data.imageAlt || data.imageLegend || data.title,
+                  }),
               ),
               data.imageLegend &&
-                h('figcaption', { className: 'image-legend image-legend-early text-typo i' }, data.imageLegend),
+                h(
+                  'figcaption',
+                  { className: 'image-legend image-legend-early text-typo i' },
+                  data.imageLegend,
+                ),
               spacing('small'),
               h('p', { className: 'p' }, data.description),
             ),
@@ -220,7 +236,8 @@
               h(
                 'div',
                 {
-                  className: 'zoom-container background-interogation background-interogation-purple',
+                  className:
+                    'zoom-container background-interogation background-interogation-purple',
                   style: { transform: 'none' },
                 },
                 h(
@@ -228,7 +245,11 @@
                   { className: 'container-width' },
                   block.heading && h('h2', { className: 'h2 black' }, block.heading),
                   spacing('small-medium'),
-                  h('div', { className: 'wrapper-faq-container-info' }, (block.items || []).map(faqItem)),
+                  h(
+                    'div',
+                    { className: 'wrapper-faq-container-info' },
+                    (block.items || []).map(faqItem),
+                  ),
                 ),
               ),
             ),
