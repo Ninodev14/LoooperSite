@@ -3,11 +3,15 @@ title: "Gamification : pourquoi le jeu capte (et garde) l'attention"
 description: La gamification aide-t-elle vraiment à capter l'attention ? Trois
   exemples tirés de nos projets (La Zizanie, Cartes & Cartels, Save Seamulator)
   pour comprendre ce qui fait la différence, et par où commencer.
+metaDescription: "Pourquoi le jeu capte l’attention et la garde ? Gamification,
+  motivation, exemples concrets en musée et au collège : les clés d’un contenu
+  qui engage."
 date: 2026-12-18T08:30:00+01:00
 image: /img/ressources/2-1.jpg
-imageLegend: llustration de deux tableaux, l'un pour l'équipe des animaux,
-  l'autre pour l'équipe des paysages. Un personnage va de groupe en groupe pour
-  défendre l'équipe des animaux.
+imageAlt: llustration de deux tableaux, l'un pour l'équipe des animaux, l'autre
+  pour l'équipe des paysages. Un personnage va de groupe en groupe pour défendre
+  l'équipe des animaux.
+imageLegend: ""
 tags:
   - Gamification
 draft: false
@@ -28,9 +32,7 @@ blocks:
       tant d'attention."
   - type: image_text
     imagePosition: droite
-    imageLegend: "Alt: Illustration de deux tableaux, l'un pour l'équipe des
-      animaux, l'autre pour l'équipe des paysages. Un personnage va de groupe en
-      groupe pour défendre l'équipe des animaux."
+    imageLegend: ""
     image: /img/ressources/2-1.jpg
     text: Et puis il y a cet **enfant**. Les animaux sont en train de **perdre**, et
       il ne peut pas laisser son équipe se faire écraser. Il prend son courage à
@@ -41,6 +43,9 @@ blocks:
       accroche** particulière avec l'art, **défend** ce soir-là **sa vision** et
       **les tableaux** auprès des visiteurs et visiteuses qu'il croise sans même
       les connaître.
+    imageAlt: Illustration de deux tableaux, l'un pour l'équipe des animaux, l'autre
+      pour l'équipe des paysages. Un personnage va de groupe en groupe pour
+      défendre l'équipe des animaux.
   - type: text_single
     text: >-
       
@@ -90,23 +95,26 @@ blocks:
     text: >-
       
       *Jouer ensemble, ou les uns contre les autres.* Qu'il s'agisse de **défendre** son équipe ou de **comprendre** la réponse de l'adversaire, le jeu donne au public une **raison** de **se parler**, et de **parler des œuvres**.
-    image1Legend: "Capture de Save Seamulator au démarrage : ville très polluée,
-      filtre vert, nuage de pollution, déchets dans les rues, peu de monde."
-    image2Legend: "Capture de Save Seamulator en fin de partie : ville saine,
-      couleurs vives, rues propres et animées."
+    image1Legend: ""
+    image2Legend: ""
     image1: /img/ressources/image.png
     image2: /img/ressources/imagebis.png
+    image1Alt: "Capture de Save Seamulator au démarrage : ville très polluée, filtre
+      vert, nuage de pollution, déchets dans les rues, peu de monde."
+    image2Alt: "Capture de Save Seamulator en fin de partie : ville saine, couleurs
+      vives, rues propres et animées."
   - type: full_image_text
     heading: Par où commencer ?
     image: /img/ressources/1-1.png
-    imageLegend: llustration d'un personnage qui pose des questions sur les besoins
-      et les formats souhaités, puis imagine une proposition adaptée.
+    imageLegend: ""
     text: >-
       
       Un jeu bien pensé donne au public, aux élèves ou aux équipes une raison de **s'arrêter**, de **regarder**, **d’apprendre** et d'en **parler**. Si vous avez un contenu à faire vivre, racontez-nous votre [besoin ](https://loooper.fr/besoins/): nous vous répondons sous 48 heures, sans engagement. 
 
 
       Et vous, de quoi avez-vous besoin ?
+    imageAlt: llustration d'un personnage qui pose des questions sur les besoins et
+      les formats souhaités, puis imagine une proposition adaptée.
   - type: text_button
     heading: Et maintenant ?
     text: >-
