@@ -268,27 +268,43 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
 
           <ul class="share-menu" id="share-menu" hidden>
             <li>
-              <a class="text-typo" data-network="linkedin" target="_blank" rel="noopener noreferrer"
-                >LinkedIn</a
+              <a
+                class="text-typo link-underline-fill"
+                data-network="linkedin"
+                target="_blank"
+                rel="noopener noreferrer">LinkedIn</a
               >
             </li>
             <li>
-              <a class="text-typo" data-network="facebook" target="_blank" rel="noopener noreferrer"
-                >Facebook</a
+              <a
+                class="text-typo link-underline-fill"
+                data-network="facebook"
+                target="_blank"
+                rel="noopener noreferrer">Facebook</a
               >
             </li>
             <li>
-              <a class="text-typo" data-network="x" target="_blank" rel="noopener noreferrer"
-                >X (Twitter)</a
+              <a
+                class="text-typo link-underline-fill"
+                data-network="x"
+                target="_blank"
+                rel="noopener noreferrer">X (Twitter)</a
               >
             </li>
             <li>
-              <a class="text-typo" data-network="whatsapp" target="_blank" rel="noopener noreferrer"
-                >WhatsApp</a
+              <a
+                class="text-typo link-underline-fill"
+                data-network="whatsapp"
+                target="_blank"
+                rel="noopener noreferrer">WhatsApp</a
               >
             </li>
-            <li><a class="text-typo" data-network="email">E-mail</a></li>
-            <li><button class="text-typo" type="button" data-copy>Copier le lien</button></li>
+            <li><a class="text-typo link-underline-fill" data-network="email">E-mail</a></li>
+            <li>
+              <button class="text-typo link-underline-fill" type="button" data-copy
+                >Copier le lien</button
+              >
+            </li>
           </ul>
 
           <span class="share-toast text-typo" role="status" aria-live="polite"></span>
@@ -410,7 +426,7 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
     const mu = encodeURIComponent(fullText);
 
     const links: Record<string, string> = {
-      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+      linkedin: `https://www.linkedin.com/feed/?shareActive=true&text=${mu}`,
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
       x: `https://twitter.com/intent/tweet?text=${m}&url=${u}`,
       whatsapp: `https://api.whatsapp.com/send?text=${mu}`,
@@ -443,15 +459,13 @@ const faqBlocks = blocks?.filter((block) => block.type === 'faq') ?? [];
         input.remove();
       }
     };
-    root
-      .querySelectorAll<HTMLAnchorElement>('[data-network="facebook"], [data-network="linkedin"]')
-      .forEach((a) => {
-        a.addEventListener('click', () => {
-          copyText(fullText);
-          showToast('Message copié, collez-le dans votre post !');
-          setOpen(false);
-        });
+    root.querySelectorAll<HTMLAnchorElement>('[data-network="facebook"]').forEach((a) => {
+      a.addEventListener('click', () => {
+        copyText(fullText);
+        showToast('Message copié, collez-le dans votre post !');
+        setOpen(false);
       });
+    });
 
     toggle.addEventListener('click', async () => {
       if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
