@@ -330,10 +330,18 @@ const allTags = [...new Set(articles.flatMap((a) => a.data.tags ?? []))];
     });
   });
 
+  let searchTimer: ReturnType<typeof setTimeout>;
   searchInput?.addEventListener('input', (e) => {
     searchQuery = (e.target as HTMLInputElement).value.toLowerCase();
     currentPage = 1;
     render();
+
+    // Statistiques : on envoie la recherche une fois que le visiteur a fini de taper
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      const q = searchQuery.trim();
+      if (q.length >= 3) (window as any).looooperTrack?.search(q);
+    }, 1200);
   });
 
   perPageSelect?.addEventListener('change', (e) => {

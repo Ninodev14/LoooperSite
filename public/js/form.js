@@ -54,6 +54,7 @@ document.querySelectorAll('a[href="#contactForm"][data-format]').forEach(btn => 
         preventClose = true;
 
         const formatValue = btn.getAttribute("data-format");
+        if (window.looooperTrack) window.looooperTrack.click('format:' + formatValue);
         const form = document.querySelector('#contactForm');
         if (form) form.scrollIntoView({ behavior: 'smooth' });
 

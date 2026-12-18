@@ -9,7 +9,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const modal = document.getElementById(cleanId);
 
         if (modal) {
+            const wasActive = modal.classList.contains('active');
             allModals.forEach(m => closeModal(m, false));
+            // Statistiques : quelle modale/projet est ouvert(e)
+            if (!wasActive && window.looooperTrack) window.looooperTrack.click('modal:' + cleanId);
             modal.classList.add('active');
             modal.setAttribute('aria-hidden', 'false');
 
